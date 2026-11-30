@@ -1,5 +1,9 @@
 // ＝＝＝ Activity & News の一覧（新しい順。トップページの NewsList に渡す） ＝＝＝
 export const newsData = [
+  { date: "2026/11/29", text: "シス研50周年OBOG会 参加" },
+  { date: "2026/11/24", text: "VORN Challenge 2026 本戦 参加" },
+  { date: "2026/11/21-22", text: "LayerX 自律型AI Agentハッカソン 参加" },
+  { date: "2026/11/08", text: "MEET STAGE in 名古屋 vol.1 参加" },
   { date: "2026/11/02", text: "技育展 予選敗退" },
   { date: "2026/10/10", text: "Matsuriba夏祭り参加" },
   { date: "2026/10/03", text: "STECH FES LT参加" },
