@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
   // 開発時だけ: スマホ（同じ Wi-Fi）から http://<Wi-Fi の IP>:3000 で開いたときに HMR（/_next/hmr）を拒否しないようにする。
   // IP は .env.local の DEV_LAN_ORIGINS（カンマ区切り）に書く。Wi-Fi が変わって IP が変わったら .env.local の値を変える。本番には影響しない
   allowedDevOrigins: devLanOrigins,
+  experimental: {
+    // next dev が AGENTS.md に「Next.js upgrade reminders」の枠を書き足すのと、アップグレードの通知を止める。脆弱性は npm audit で確認する
+    agentUpgrade: false,
+  },
   async headers() {
     return [
       {
