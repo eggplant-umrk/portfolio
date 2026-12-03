@@ -387,7 +387,16 @@ const WorkCard = ({ work, featured = false }: { work: Work; featured?: boolean }
         <span className="chip-pin1" aria-hidden="true" />
         <p className="font-mono text-[12px] tracking-[0.12em] text-chip-label">{work.ref}</p>
         <p className="text-[13px] max-md:text-[15px] font-bold text-chip-led mt-3">{work.award}</p>
-        <h3 className="font-display font-bold text-[34px] leading-tight text-chip-text mt-2">{work.title}</h3>
+        <h3 className="font-display font-bold text-[34px] leading-tight text-chip-text mt-2">
+          {/* titleParts がある作品名（日本語）は、区切りごとに inline-block にして、区切りの位置でだけ折り返す */}
+          {work.titleParts
+            ? work.titleParts.map((part) => (
+                <span key={part} className="inline-block">
+                  {part}
+                </span>
+              ))
+            : work.title}
+        </h3>
         {/* 767px 以下: 詳細ページがあるカードは説明文を 3 行で切る（続きは詳細ページで読める）。Taleglot は全文のまま */}
         <p className={`${work.href ? "max-md:line-clamp-3 " : ""}text-[14px] max-md:text-[15px] leading-[1.8] text-chip-soft mt-4`}>{work.description}</p>
         <div className="flex flex-wrap gap-2 mt-5">
@@ -424,6 +433,9 @@ const WorkCard = ({ work, featured = false }: { work: Work; featured?: boolean }
     <div className={className}>{inner}</div>
   );
 };
+
+// Works のグリッドで横幅いっぱいにするカード: 1件目と、2列の最後の段に1枚だけ残る最後のカード
+const isWideCard = (index: number, total: number) => index === 0 || (index === total - 1 && (total - 1) % 2 === 1);
 
 export default function Home() {
   return (
@@ -703,13 +715,17 @@ export default function Home() {
           <SpineBranch cls="spine-part--c" refName="C1" value="100n" net="GND" left={10.5} width={14} top={-47} pinTop={3.5} pinBottom={26.5} />
           <SectionTitle part="U3" index="03" title="Selected Works" fid="FID2" />
 
-          {/* 1件目は横幅いっぱい、2〜5件目は2列（スマホは1列）。端子が左右に 10px はみ出すぶん横の余白を確保 */}
+          {/* 1件目は横幅いっぱい、2件目からは2列（スマホは1列）。2件目からの数が奇数で最後の段が1枚だけになるときは、
+              その最後の1枚も横幅いっぱいにする（件数が変わっても配列の位置から決まる）。端子が左右に 10px はみ出すぶん横の余白を確保 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-[56px] gap-x-[64px] px-[10px]">
-            {worksData.map((work, i) => (
-              <Reveal key={work.title} margin="-100px" className={i === 0 ? "lg:col-span-2" : ""}>
-                <WorkCard work={work} featured={i === 0} />
-              </Reveal>
-            ))}
+            {worksData.map((work, i) => {
+              const wide = isWideCard(i, worksData.length);
+              return (
+                <Reveal key={work.title} margin="-100px" className={wide ? "lg:col-span-2" : ""}>
+                  <WorkCard work={work} featured={wide} />
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

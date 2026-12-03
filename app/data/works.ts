@@ -2,6 +2,8 @@
 export type Work = {
   ref: string;
   title: string;
+  // 日本語の作品名を折り返してよい位置で区切ったもの（任意）。あるときは、カードの見出しがこの区切りでだけ折り返す
+  titleParts?: string[];
   award: string;
   description: string;
   tech: string[];
@@ -59,5 +61,16 @@ export const worksData: Work[] = [
     tech: ["React", "Vite", "JavaScript", "localStorage", "HTML / CSS"],
     image: { src: "/taleglot.png", alt: "Taleglot メインビジュアル" },
     href: null,
+  },
+  {
+    ref: "U106",
+    title: "チャレンジ掲示板",
+    titleParts: ["チャレンジ", "掲示板"],
+    award: "個人開発",
+    description:
+      "ハッカソンやインターンの締切を毎朝集めて、近い順に1つの画面に並べる掲示板。締切の種類を記号で分け、友だちにはURLだけで見せられます。",
+    tech: ["PWA", "Vercel", "Python", "GitHub"],
+    image: { src: "/challenge-board-hero.png", alt: "チャレンジ掲示板 メインビジュアル" },
+    href: "/challenge-board",
   },
 ];
