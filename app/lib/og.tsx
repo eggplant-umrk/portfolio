@@ -60,7 +60,10 @@ async function font(file: string) {
   return readFile(path.join(FONT_DIR, file));
 }
 
-export async function ogImage({ title }: { title?: string } = {}) {
+// title: 作品名（省略時はトップ用の名前）。titleLines: 日本語の作品名を行ごとに分けたもの（任意）。
+// 日本語（ASCII 以外）の作品名は Chakra Petch に字形が無いので、日本語フォント（Zen Kaku Gothic New Bold）で描く。
+// 全角は幅が広く、120px のままだと右の配線にかかるため 100px にし、行は titleLines の区切りで分ける
+export async function ogImage({ title, titleLines }: { title?: string; titleLines?: string[] } = {}) {
   const [chakra, mono, zen] = await Promise.all([
     font("ChakraPetch-Bold.ttf"),
     font("JetBrainsMono-Regular.ttf"),
@@ -70,6 +73,8 @@ export async function ogImage({ title }: { title?: string } = {}) {
   const mainText = title ?? "Riku Umezawa";
   // 作品名が長いときは少し小さく（TrailDrop など 9 文字までは 120px）
   const mainSize = mainText.length > 9 ? 96 : 120;
+  const mainLines = titleLines ?? [mainText];
+  const isJapanese = mainLines.some((line) => /[^\x20-\x7E]/.test(line));
 
   return new ImageResponse(
     (
@@ -118,18 +123,36 @@ export async function ogImage({ title }: { title?: string } = {}) {
           }}
         >
           <div style={{ fontSize: 18, letterSpacing: 6, color: SILK_LABEL }}>RU-PORTFOLIO · REV 2026.11</div>
-          <div
-            style={{
-              fontFamily: "Chakra Petch",
-              fontWeight: 700,
-              fontSize: mainSize,
-              lineHeight: 1.05,
-              marginTop: 16,
-              letterSpacing: -2,
-            }}
-          >
-            {mainText}
-          </div>
+          {isJapanese ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                fontFamily: "Zen Kaku Gothic New",
+                fontWeight: 700,
+                fontSize: 100,
+                lineHeight: 1.15,
+                marginTop: 16,
+              }}
+            >
+              {mainLines.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+            </div>
+          ) : (
+            <div
+              style={{
+                fontFamily: "Chakra Petch",
+                fontWeight: 700,
+                fontSize: mainSize,
+                lineHeight: 1.05,
+                marginTop: 16,
+                letterSpacing: -2,
+              }}
+            >
+              {mainText}
+            </div>
+          )}
           <div style={{ fontSize: 22, letterSpacing: 8, color: ACCENT, marginTop: 22 }}>
             {title ? "CASE STUDY" : "FRONT-END DEVELOPER"}
           </div>
