@@ -15,11 +15,11 @@ export function pageUrl(path: string): string {
 
 // ページごとの「内容を最後に変えた日」（sitemap の lastModified）。本文や画像を変えたら、そのページの日付を更新する
 export const PAGE_DATES: Record<string, string> = {
-  "/": "2026-12-04",
+  "/": "2026-12-05",
   "/tsunagu": "2026-11-04",
   "/muscloop": "2026-11-04",
   "/traildrop": "2026-11-04",
-  "/kokudo": "2026-11-04",
+  "/kokudo": "2026-12-05",
   "/challenge-board": "2026-12-04",
 };
 
