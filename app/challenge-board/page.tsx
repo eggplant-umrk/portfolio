@@ -137,8 +137,21 @@ export default function ChallengeBoardDetail() {
               </span>
             ))}
           </div>
-          <p className="text-silk-soft font-noto leading-relaxed">
+          <p className="text-silk-soft font-noto leading-relaxed mb-8">
             掲示板は1つの HTML ファイルで作り、毎朝、生成 AI の予約タスクが募集のページを読んで、データを更新します。友だち用サイトは、個人の項目を落とした公開用の JSON と HTML だけを GitHub に置き、Vercel で配信しています。状態やメモなどの記録は、自分用の掲示板にだけ残ります。
+          </p>
+          <div className="bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
+            <Image
+              src="/challenge-board-architecture.png"
+              alt="チャレンジ掲示板の構成図。毎朝、生成 AI の予約タスクが主催者のサイトなどを読んで掲示板のデータを更新し、利用者はスマホと PC で掲示板を見る。個人の項目を除いた公開用の JSON を GitHub に push し、Vercel が友だち用サイトとして配信する。Raspberry Pi 5 から Discord への通知は設置前"
+              width={2416}
+              height={2250}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="w-full h-auto object-contain rounded-xl"
+            />
+          </div>
+          <p className="text-sm max-md:text-[15px] text-silk-label mt-4 text-center">
+            点線の枠は、まだ設置していないものです。
           </p>
         </section>
 
@@ -230,6 +243,11 @@ export default function ChallengeBoardDetail() {
             </div>
           </div>
         </section>
+
+        {/* クレジット */}
+        <p className="font-mono text-[11px] max-lg:text-[12px] tracking-[0.1em] text-silk-label text-center">
+          構成図：stack-diagram（MIT）で作成 ／ ロゴは各社の商標
+        </p>
 
         {/* ＝＝＝ 下部の戻るリンク ＝＝＝ */}
         <div className="reveal reveal-detail pt-16 pb-8 flex justify-center" data-reveal-margin="-50px">
