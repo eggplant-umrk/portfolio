@@ -28,7 +28,7 @@ export const worksData: Work[] = [
     award: "100Program 優秀インタビュー賞・オーディエンス賞 受賞",
     description:
       "実際に走った距離を全国の国道に重ね、キャラクターとともに目標期日までの完走を目指す、ランニング・ウォーキング記録アプリです。",
-    tech: ["Flutter (Dart)", "MapLibre GL", "geolocator", "SQLite (sqflite)", "Firebase Authentication", "Cloud Firestore", "GitHub Actions", "Remotion"],
+    tech: ["Flutter (Dart)", "SQLite", "Firebase Authentication", "Cloud Firestore", "GitHub Actions", "Remotion"],
     image: { src: "/KOKUDO_feature_a.png", alt: "KOKUDO メインビジュアル" },
     href: "/kokudo",
   },
