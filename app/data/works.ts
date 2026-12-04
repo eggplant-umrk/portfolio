@@ -48,7 +48,7 @@ export const worksData: Work[] = [
     award: "SysHack 2026 CyberAgent賞",
     description:
       "10〜20代の若年層をターゲットにした、モチベーションを維持するための新感覚フィットネスサポートアプリ。今後はApple Developer Programに登録し、HealthKitと連携した本格的なヘルスケアデータ取得を実装予定です。",
-    tech: ["React Native (Expo)", "FastAPI", "Firebase", "Docker", "AWS ECS", "HealthKit (実装予定)"],
+    tech: ["React Native (Expo)", "TypeScript", "Expo Router"],
     image: { src: "/muscloop.webp", alt: "muscloop Pamphlet" },
     href: "/muscloop",
   },

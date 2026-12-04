@@ -3,10 +3,23 @@ import BoardSwitch from "../components/BoardSwitch";
 import { workMetadata, workJsonLd } from "../lib/seo";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import ContactLinks from "../components/ContactLinks";
+import ContactLinks, { ContactIcon } from "../components/ContactLinks";
 import RevealInit from "../components/RevealInit";
 
-// 検索向け: title「作品名 | 梅澤 陸 (Riku Umezawa)」、description はページ冒頭の説明文の最初の 1 文（Overview の節が無いため）、canonical / og / twitter
+// リポジトリ（gamutegamute/muscle-hackathon）の README の「主な機能」
+const features = [
+  "AI トレーナーへの相談（相談した内容をそのまま記録へつなげる）",
+  "手動入力・タイマー・ストップウォッチでのトレーニング記録",
+  "累計時間・連続日数・カレンダー・実績とバッジでの継続の可視化",
+  "フレンド申請と期間別のランキング",
+  "プロフィール画像の端末間での共有",
+  "登録ユーザーとゲストの両方での利用",
+  "テーマカラーの変更とプッシュ通知",
+];
+
+const techStack = ["React Native (Expo)", "TypeScript", "Expo Router"];
+
+// 検索向け: title「作品名 | 梅澤 陸 (Riku Umezawa)」、description は Overview の最初の 1 文、canonical / og / twitter
 const work = {
   name: "muscloop",
   description: "10〜20代の若年層をターゲットにした、モチベーションを維持するための新感覚フィットネスサポートアプリ。",
@@ -22,7 +35,7 @@ export default function MuscloopDetail() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* 表示域に入ったら現れる要素の監視（描画はしない） */}
       <RevealInit />
-      
+
       {/* ＝＝＝ ヘッダー（上部の戻るリンク） ＝＝＝ */}
       <nav className="w-full px-8 md:px-24 py-8 max-w-7xl mx-auto">
         <Link href="/" className="inline-flex items-center max-lg:min-h-11 text-sm font-bold text-silk-muted hover:text-silk active:text-silk transition-colors">
@@ -39,8 +52,11 @@ export default function MuscloopDetail() {
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 text-silk">
             muscloop
           </h1>
-          <p className="text-xl text-silk-soft max-w-2xl leading-relaxed mb-12">
+          <p className="text-xl text-silk-soft max-w-2xl leading-relaxed mb-4">
             10〜20代の若年層をターゲットにした、モチベーションを維持するための新感覚フィットネスサポートアプリ。
+          </p>
+          <p className="font-mono text-[12px] tracking-[0.1em] text-silk-label mb-12">
+            SysHack 2026 ／ 開発期間 2026年3月〜2026年5月 ／ 5人チーム（5月の継続開発は3人）
           </p>
         </div>
 
@@ -58,57 +74,78 @@ export default function MuscloopDetail() {
 
       {/* ＝＝＝ プロジェクト詳細 ＝＝＝ */}
       <article className="w-full px-8 md:px-24 max-w-4xl mx-auto space-y-24 flex-grow">
-        
-        {/* 1. チーム開発と役割 */}
+
+        {/* 1. プロジェクト概要（リポジトリの README と、このページにある事実だけで書く） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            Team &quot;cpy&quot; &amp; My Role
+            Overview
           </h2>
           <div className="prose prose-lg text-silk-soft font-noto leading-relaxed space-y-6">
             <p>
-              エンジニアチームcpyにフロントエンドエンジニアとして参加し、ハッカソンという限られた期間の中でアジャイルに開発を進行しました。私はモバイルアプリ（Expo/React Native）側のUI/UXデザインから実装までを一貫して主導しました。
+              10〜20代の若年層をターゲットにした、モチベーションを維持するための新感覚フィットネスサポートアプリです。筋トレを始めても続かない人のために、AI 相談、トレーニング記録、実績、通知、フレンド、ランキングをひとつにつなぎ、何をすればよいか迷う時間と記録の手間を減らします。SysHack 2026 で CyberAgent 賞を受賞し、技育博2026 vol.1 に出展しました。
             </p>
-            <p>
-              開発における大きなこだわりは「AIとの向き合い方」です。生成AIにUIをすべて丸投げするのではなく、まずは自分自身でFigmaを使い、10〜20代のターゲット層に響くレイアウトや余白、タイポグラフィ、コンポーネント構造を徹底的に画面設計しました。
-            </p>
-            <p>
-              その上で、完成したFigmaの設計図を正確かつ迅速にReact Nativeのコードへと落とし込むプロセスにおいて、生成AIを駆使しました。これにより、ハッカソン特有の短い開発期間の中でも、妥協のない高いデザインクオリティと圧倒的な実装スピードを両立させることができました。
-            </p>
-            <p>
-              また、技術的な実装にとどまらず、GitHubを用いた厳格なブランチ管理や徹底したコードレビュー、バックエンド（FastAPI）側メンバーとの緻密なAPI連携など、横断的なコミュニケーションを主導し、強固な開発体制を支えました。
-            </p>
+          </div>
+          <h3 className="text-lg font-bold text-silk mt-10 mb-4">主な機能</h3>
+          <ul className="list-disc list-inside text-silk-soft font-noto leading-relaxed space-y-2">
+            {features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 2. チーム開発と役割（役割と人数） */}
+        <section className="reveal reveal-detail" data-reveal-margin="-100px">
+          <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
+            Team & Roles
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
+              <h3 className="text-lg font-bold text-silk mb-4">フロントエンド（モバイルアプリ）</h3>
+              <p className="text-silk-soft">
+                1人（私）。Expo / React Native のアプリの UI/UX デザインから実装までを担当。Figma で画面を設計し、GitHub のブランチ管理とコードレビュー、バックエンド（FastAPI）のメンバーとの API の連携も担当
+              </p>
+            </div>
+            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
+              <h3 className="text-lg font-bold text-silk mb-4">バックエンド・インフラなど</h3>
+              <p className="text-silk-soft">4人</p>
+            </div>
           </div>
         </section>
 
-        {/* 2. システム構成 */}
+        {/* 3. システム構成 */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Architecture & Tech Stack
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Front-end</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>React Native (Expo)</li>
-                <li>TypeScript</li>
-                <li>Firebase (Authentication)</li>
-              </ul>
-            </div>
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Back-end & Infra</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>FastAPI (Python)</li>
-                <li>Docker</li>
-                <li>AWS ECS</li>
-              </ul>
-            </div>
+          <div className="flex flex-wrap gap-2 mb-8">
+            {techStack.map((tech) => (
+              <span key={tech} className="font-mono text-[12px] text-silk-muted border border-line rounded-[3px] px-2 py-1">
+                {tech}
+              </span>
+            ))}
           </div>
-          <p className="text-silk-soft font-noto leading-relaxed">
-            フロントエンドはExpoで構築し、Firebaseで認証基盤を整備。バックエンドはFastAPIを採用し、Dockerコンテナ化してAWS ECS上にデプロイするという、実務を意識した構成に挑戦しました。
+          <p className="text-silk-soft font-noto leading-relaxed mb-8">
+            アプリは Expo（React Native）と TypeScript で作り、Expo Router で画面を切り替えて、iOS・Android と Web で同じコードを動かします。ログインは Firebase Authentication で、記録やフレンドのデータは Firestore に、プロフィール画像は Firebase Storage に保存します。API は FastAPI を Docker のコンテナにして AWS の ECS / Fargate で動かし、Application Load Balancer で受けて、AI 相談では Gemini API を呼びます。Web 版は Vercel で配信し、/api/ へのアクセスを API に転送しています。現在は AWS を停止しています。
+          </p>
+          {/* スマホ幅では図の文字が小さくなるので、押すと原寸の画像（public/muscloop-architecture.png）を別のタブで開く */}
+          <a href="/muscloop-architecture.png" target="_blank" rel="noopener noreferrer" className="block bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
+            <Image
+              src="/muscloop-architecture.png"
+              alt="muscloop の構成図。iOS・Android のアプリと、Vercel で配信する Web 版は、Expo（React Native）の同じコード。アプリは API を呼び、Web 版は /api/* を転送して、AWS の ALB から ECS / Fargate で動く FastAPI（Docker）に届く。API は Firebase の Firestore に記録とフレンドを保存し、AI 相談で Gemini API を呼び、Expo Push で通知を送る。ログインは Firebase Authentication、プロフィール画像は Storage。AWS は停止中"
+              width={2016}
+              height={2054}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="w-full h-auto object-contain rounded-xl"
+            />
+          </a>
+          <p className="text-sm max-md:text-[15px] text-silk-label mt-4 text-center">
+            点線の枠は、いま停止しているものです。
+            <br />
+            図を押すと、大きく表示します。
           </p>
         </section>
 
-        {/* 3. 今後の展望 */}
+        {/* 4. 今後の展望 */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Next Steps
@@ -118,7 +155,7 @@ export default function MuscloopDetail() {
           </p>
         </section>
 
-        {/* 4. 振り返り */}
+        {/* 基準（チャレンジ掲示板）にない節: 振り返り */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Reflections - SysHack & 技育博を終えて
@@ -128,29 +165,30 @@ export default function MuscloopDetail() {
           </p>
         </section>
 
-        {/* 5. GitHubへのスーパーリンク（追加部分） */}
+        {/* 5. リンク */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <div className="bg-board-outer border border-line rounded-3xl p-8 md:p-12 shadow-sm flex flex-col items-center text-center">
-            <h2 className="text-2xl md:text-3xl font-black mb-4 text-silk tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-black mb-8 text-silk tracking-tight">
               Explore the Code
             </h2>
-            <p className="text-silk-soft font-noto leading-relaxed mb-8 max-w-2xl">
-              アプリの詳細な機能や実際の画面UI、お手元のローカル環境で手軽に動かしていただくための手順などは、GitHubのREADMEにすべてまとめています。ぜひソースコードとあわせてご覧ください！
-            </p>
-            <a
-              href="https://github.com/gamutegamute/muscle-hackathon" 
-              
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
-            >
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" className="group-hover:rotate-12 transition-transform duration-300">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              View on GitHub
-            </a>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="https://github.com/gamutegamute/muscle-hackathon"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
+              >
+                <ContactIcon kind="github" size={28} className="group-hover:rotate-12 transition-transform duration-300" />
+                GitHub
+              </a>
+            </div>
           </div>
         </section>
+
+        {/* クレジット */}
+        <p className="font-mono text-[11px] max-lg:text-[12px] tracking-[0.1em] text-silk-label text-center">
+          構成図：stack-diagram（MIT）で作成 ／ ロゴは各社の商標
+        </p>
 
         {/* ＝＝＝ 下部の戻るリンク ＝＝＝ */}
         <div className="reveal reveal-detail pt-16 pb-8 flex justify-center" data-reveal-margin="-50px">

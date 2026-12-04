@@ -17,7 +17,7 @@ export function pageUrl(path: string): string {
 export const PAGE_DATES: Record<string, string> = {
   "/": "2026-12-05",
   "/tsunagu": "2026-11-04",
-  "/muscloop": "2026-11-04",
+  "/muscloop": "2026-12-05",
   "/traildrop": "2026-12-05",
   "/kokudo": "2026-12-05",
   "/challenge-board": "2026-12-05",
