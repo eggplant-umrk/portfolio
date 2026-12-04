@@ -54,16 +54,6 @@ export const worksData: Work[] = [
   },
   {
     ref: "U105",
-    title: "Taleglot",
-    award: "100Program オーディエンス賞×2 受賞",
-    description:
-      "言語と文化を学べるインタラクティブ絵本。タイに実在する民話を、絵本のように読み進めながらタイ語にふれられる学習アプリです。",
-    tech: ["React", "Vite", "JavaScript", "localStorage", "HTML / CSS"],
-    image: { src: "/taleglot.png", alt: "Taleglot メインビジュアル" },
-    href: null,
-  },
-  {
-    ref: "U106",
     title: "チャレンジ掲示板",
     titleParts: ["チャレンジ", "掲示板"],
     award: "個人開発",

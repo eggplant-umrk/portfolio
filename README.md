@@ -3,7 +3,7 @@
 愛知工業大学で電気電子工学を専攻する 29 卒のフロントエンドエンジニア、梅澤 陸の個人ポートフォリオです。
 
 - 本番: https://eggplant-portfolio-rho.vercel.app/
-- 内容: 自己紹介（About Me）、活動記録（Activity & News）、作品（Selected Works: ハッカソンでの受賞作品 TSUNAGU / KOKUDO / TrailDrop / muscloop / Taleglot と、個人開発の作品 チャレンジ掲示板）、連絡先（Get in Touch）。詳細ページは TSUNAGU・KOKUDO・TrailDrop・muscloop・チャレンジ掲示板 の 5 つ
+- 内容: 自己紹介（About Me）、活動記録（Activity & News）、作品（Selected Works: ハッカソンでの受賞作品 TSUNAGU / KOKUDO / TrailDrop / muscloop と、個人開発の作品 チャレンジ掲示板）、連絡先（Get in Touch）。詳細ページは TSUNAGU・KOKUDO・TrailDrop・muscloop・チャレンジ掲示板 の 5 つ
 
 ## デザインのコンセプト
 
