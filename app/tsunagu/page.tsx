@@ -3,8 +3,21 @@ import BoardSwitch from "../components/BoardSwitch";
 import { workMetadata, workJsonLd } from "../lib/seo";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import ContactLinks from "../components/ContactLinks";
+import ContactLinks, { ContactIcon } from "../components/ContactLinks";
 import RevealInit from "../components/RevealInit";
+
+// 公開リポジトリ（gamutegamute/tsunagu）の README の「実装済みの主な機能」から
+const features = [
+  "避難所・人数・水在庫・緊急度・メモ・報告者名の現場報告",
+  "送れなかった報告の端末内への保存と、接続回復後の再送",
+  "避難所ごとの本部ダッシュボード（検索・絞り込み・並び替え）",
+  "報告履歴・避難所の詳細・水在庫の簡易的な推移と予測",
+  "インシデントの確認・対応済みの申請・承認フロー",
+  "Google ログインによる本部のロール管理",
+  "T-Beam の送受信と Python のゲートウェイを通じた LoRa 連携",
+];
+
+const techStack = ["React 19", "Vite (PWA)", "FastAPI", "Python", "PostgreSQL", "GitHub Actions", "LoRa (920MHz)"];
 
 // 検索向け: title「作品名 | 梅澤 陸 (Riku Umezawa)」、description は Overview の最初の 1 文、canonical / og / twitter
 const work = {
@@ -39,8 +52,11 @@ export default function TsunaguDetail() {
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 text-silk">
             TSUNAGU
           </h1>
-          <p className="text-xl text-silk-soft max-w-2xl leading-relaxed mb-12">
+          <p className="text-xl text-silk-soft max-w-2xl leading-relaxed mb-4">
             「通信が途絶えても、現場の状況は途絶えない」——災害時の避難所状況を収集・可視化するOffline First型の報告プラットフォーム。
+          </p>
+          <p className="font-mono text-[12px] tracking-[0.1em] text-silk-label mb-12">
+            THE HACK 2026 ／ 開発期間 2026年7月〜2026年11月 ／ 3人チーム
           </p>
         </div>
 
@@ -69,73 +85,77 @@ export default function TsunaguDetail() {
               TSUNAGUは、災害時に避難所の状況を収集・可視化するOffline First型の報告プラットフォームです。「通信が途絶えても、現場の状況は途絶えない」をコンセプトに、通常時はスマートフォンやPCから詳細な現場報告を送信し、通信が途絶えた場合は端末内に報告を保存して復旧後に自動で再送します。それでも通信が長時間回復しない場合は、LoRaという長距離無線を使って、最低限の状況だけを本部へ届けます。
             </p>
             <p>
-              THE HACK 2026(東海予選)で1位を通過し、本選では「デジタルフォルン賞」「副大賞」をダブル受賞しました。受賞特典として、2026年11月24日にTOKYO FMホールで開催されるVORN Challenge 2026本戦へのシード出場権も獲得しています。
+              THE HACK 2026(東海予選)で1位を通過し、本選では「デジタルフォルン賞」「副大賞」をダブル受賞しました。受賞特典として、2026年11月24日にTOKYO FMホールで開催されたVORN Challenge 2026本戦へのシード出場権も獲得しています。
             </p>
           </div>
+          <h3 className="text-lg font-bold text-silk mt-10 mb-4">主な機能</h3>
+          <ul className="list-disc list-inside text-silk-soft font-noto leading-relaxed space-y-2">
+            {features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
         </section>
 
-        {/* 2. チーム開発と役割 */}
+        {/* 2. チーム開発と役割（役割と人数） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            Team &quot;cpy&quot; &amp; My Role
+            Team & Roles
           </h2>
-          <div className="prose prose-lg text-silk-soft font-noto leading-relaxed space-y-6">
-            <p>
-              cpyチーム(3人体制)で開発しました。私はアプリ全体の設計とフロントエンド担当として、現場報告フォーム・本部ダッシュボード・インシデント管理画面などのUI設計・実装を担当しました。単なる画面づくりに留まらず、通信断・LoRa・複数拠点運用といった要件を踏まえて、どういう画面構成・データの流れにすべきかという設計そのものに時間をかけ、通信状態(オンライン/オフライン/LoRa)を自動検知して表示を切り替える仕組みを構築しました。
-            </p>
-            <p>
-              技術選定にもこだわりました。LoRaの容量制約を踏まえたパケット設計、認証方式(Cognito)やインフラ構成(AWS ECS Express Mode)の選定など、要件に対して本当に適切な技術かを一つひとつ検討しながら決めていきました。
-            </p>
-            <p>
-              バックエンド・インフラ・LoRaハードウェアはチームメンバーと連携し、Webアプリからハードウェアまで一気通貫で動作する状態に仕上げました。
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
+              <h3 className="text-lg font-bold text-silk mb-4">設計・フロントエンド</h3>
+              <p className="text-silk-soft">
+                1人（私）。アプリ全体の設計と、現場報告フォーム・本部ダッシュボード・インシデント管理画面の UI 設計・実装を担当。LoRa の容量に合わせたパケットの設計や、認証（Cognito）・インフラ構成（ECS Express Mode）の技術選定にも参加
+              </p>
+            </div>
+            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
+              <h3 className="text-lg font-bold text-silk mb-4">バックエンド・インフラ・LoRa ハードウェア</h3>
+              <p className="text-silk-soft">2人</p>
+            </div>
           </div>
         </section>
 
-        {/* 3. システム構成 */}
+        {/* 3. システム構成（AWS は 2026-11-25 に停止。今は動いていないものは、作ったときの話として書く） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Architecture & Tech Stack
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Front-end</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>React 19</li>
-                <li>Vite</li>
-                <li>Amazon Cognito(Google連携)</li>
-              </ul>
-            </div>
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Back-end & Infra</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>FastAPI / PostgreSQL</li>
-                <li>AWS(ECS Express Mode, RDS, ECR, SSM, CloudWatch Logs)</li>
-                <li>Terraform / GitHub Actions</li>
-              </ul>
-            </div>
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Emergency Route</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>LILYGO T-Beam(ESP32 + SX1276)</li>
-                <li>RadioLib</li>
-                <li>920MHz帯 LoRa通信</li>
-              </ul>
-            </div>
+          <div className="flex flex-wrap gap-2 mb-8">
+            {techStack.map((tech) => (
+              <span key={tech} className="font-mono text-[12px] text-silk-muted border border-line rounded-[3px] px-2 py-1">
+                {tech}
+              </span>
+            ))}
           </div>
-          <p className="text-silk-soft font-noto leading-relaxed">
-            フロントエンドはReact 19とViteで構築し、バックエンドはFastAPIとPostgreSQLで報告データ・避難所情報・インシデント状態を管理しています。認証にはAmazon Cognito(Google連携)を採用し、インフラはAWS(ECS Express Mode、RDS、ECR、SSM Parameter Store、CloudWatch Logs)上でTerraformにより構築、GitHub Actionsで自動デプロイしています。通信が完全に途絶えた場合の非常用経路として、LILYGO T-Beam(ESP32+SX1276、RadioLibライブラリ)を使い、920MHz帯のLoRa通信で本部へ最低限の情報を届けます。
+          <p className="text-silk-soft font-noto leading-relaxed mb-8">
+            現場と本部の画面は React 19 と Vite で作った PWA で、送れなかった報告は端末に保存し、つながったら自動で送り直します。API は FastAPI で、データは PostgreSQL に保存し、React のビルド結果も同じコンテナから配信します。本番は Terraform で作った AWS（ECS Express Mode、RDS、ECR、Cognito、SSM Parameter Store、CloudWatch Logs）の上で動かし、GitHub Actions からデプロイしていました。インターネットが使えないときは、LILYGO T-Beam（ESP32 + SX1276、RadioLib）が 920MHz 帯の LoRa で最低限の情報を送り、本部の PC で動く Python のゲートウェイが USB シリアルで受けて API に届けます。現在は AWS を停止しています。
+          </p>
+          {/* スマホ幅では図の文字が小さくなるので、押すと原寸の画像（public/tsunagu-architecture.png）を別のタブで開く */}
+          <a href="/tsunagu-architecture.png" target="_blank" rel="noopener noreferrer" className="block bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
+            <Image
+              src="/tsunagu-architecture.png"
+              alt="TSUNAGU の構成図。職員は画面（React 19 と Vite の PWA）から報告し、AWS の ECS Express Mode で動く FastAPI の API が RDS（PostgreSQL）に保存する。非常時は職員が T-Beam 送信機に Wi-Fi でつなぎ、LoRa 920MHz で本部の T-Beam 受信機に送り、USB シリアルで受けた Python のゲートウェイが API に送る。GitHub Actions が Terraform を実行し、Docker のイメージを ECR に push してデプロイする。AWS には Cognito、SSM、CloudWatch Logs もある。AWS は停止中"
+              width={2336}
+              height={2054}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="w-full h-auto object-contain rounded-xl"
+            />
+          </a>
+          <p className="text-sm max-md:text-[15px] text-silk-label mt-4 text-center">
+            点線の枠は、いま停止しているものです。
+            <br />
+            図を押すと、大きく表示します。
           </p>
         </section>
 
-        {/* 4. 技術的なこだわり（TSUNAGU独自セクション：実際の画面を補足画像として挿入） */}
+        {/* 4. 画面（画面キャプチャをまとめた画像。ハッカソンで作ったときの設計の話） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            Offline First Design
+            Screens
           </h2>
           <div className="prose prose-lg text-silk-soft font-noto leading-relaxed space-y-6">
             <p>
-              通信状態を自動検知し、人の判断を待たずに送信手段を切り替えるOffline First設計にこだわりました。LoRaで送れる情報量はごくわずかなため、避難所コード・時刻・人数・水在庫・緊急度・要請コードの6項目に絞り、実測37〜44バイトまでパケットを軽量化しています。
+              通信状態を自動検知し、人の判断を待たずに送信手段を切り替えるOffline First設計にこだわりました。LoRaで送れる情報量はごくわずかなため、避難所コード・時刻・人数・水在庫・緊急度・要請コードの6項目に絞り、実測37〜44バイトまでパケットを軽量化しました。
             </p>
             <p>
               また、緊急度の高い報告から優先的に電波に乗せる設計や、複数の本部PCが同時に運用されてもインシデントの対応状況が正しく同期される仕組みも実装しました。
@@ -167,7 +187,7 @@ export default function TsunaguDetail() {
           </p>
         </section>
 
-        {/* 6. 振り返り */}
+        {/* 基準（チャレンジ掲示板）にない節: 振り返り */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Reflections - THE HACK 2026を終えて
@@ -177,28 +197,30 @@ export default function TsunaguDetail() {
           </p>
         </section>
 
-        {/* 7. GitHubへのスーパーリンク */}
+        {/* 6. リンク（公開されているリポジトリ） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <div className="bg-board-outer border border-line rounded-3xl p-8 md:p-12 shadow-sm flex flex-col items-center text-center">
-            <h2 className="text-2xl md:text-3xl font-black mb-4 text-silk tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-black mb-8 text-silk tracking-tight">
               Explore the Code
             </h2>
-            <p className="text-silk-soft font-noto leading-relaxed mb-8 max-w-2xl">
-              アプリの詳細な機能や実際の画面UI、お手元のローカル環境で手軽に動かしていただくための手順などは、GitHubのREADMEにすべてまとめています。ぜひソースコードとあわせてご覧ください！
-            </p>
-            <a
-              href="https://github.com/NxTEND-THE-HACK/2026-Team-11"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
-            >
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" className="group-hover:rotate-12 transition-transform duration-300">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              View on GitHub
-            </a>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="https://github.com/gamutegamute/tsunagu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
+              >
+                <ContactIcon kind="github" size={28} className="group-hover:rotate-12 transition-transform duration-300" />
+                GitHub
+              </a>
+            </div>
           </div>
         </section>
+
+        {/* クレジット */}
+        <p className="font-mono text-[11px] max-lg:text-[12px] tracking-[0.1em] text-silk-label text-center">
+          構成図：stack-diagram（MIT）で作成 ／ ロゴは各社の商標
+        </p>
 
         {/* ＝＝＝ 下部の戻るリンク ＝＝＝ */}
         <div className="reveal reveal-detail pt-16 pb-8 flex justify-center" data-reveal-margin="-50px">
