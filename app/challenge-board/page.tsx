@@ -140,7 +140,8 @@ export default function ChallengeBoardDetail() {
           <p className="text-silk-soft font-noto leading-relaxed mb-8">
             掲示板は1つの HTML ファイルで作り、毎朝、生成 AI の予約タスクが募集のページを読んで、データを更新します。友だち用サイトは、個人の項目を落とした公開用の JSON と HTML だけを GitHub に置き、Vercel で配信しています。状態やメモなどの記録は、自分用の掲示板にだけ残ります。
           </p>
-          <div className="bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
+          {/* スマホ幅では図の文字が小さくなるので、押すと原寸の画像（public/challenge-board-architecture.png）を別のタブで開く */}
+          <a href="/challenge-board-architecture.png" target="_blank" rel="noopener noreferrer" className="block bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
             <Image
               src="/challenge-board-architecture.png"
               alt="チャレンジ掲示板の構成図。毎朝、生成 AI の予約タスクが主催者のサイトなどを読んで掲示板のデータを更新し、利用者はスマホと PC で掲示板を見る。個人の項目を除いた公開用の JSON を GitHub に push し、Vercel が友だち用サイトとして配信する。Raspberry Pi 5 から Discord への通知は設置前"
@@ -149,9 +150,11 @@ export default function ChallengeBoardDetail() {
               sizes="(min-width: 1024px) 896px, 100vw"
               className="w-full h-auto object-contain rounded-xl"
             />
-          </div>
+          </a>
           <p className="text-sm max-md:text-[15px] text-silk-label mt-4 text-center">
             点線の枠は、まだ設置していないものです。
+            <br />
+            図を押すと、大きく表示します。
           </p>
         </section>
 
