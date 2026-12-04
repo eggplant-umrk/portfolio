@@ -18,7 +18,7 @@ export const worksData: Work[] = [
     award: "THE HACK 2026 東海予選1位通過 → 本選 デジタルフォルン賞・副大賞 受賞",
     description:
       "「通信が途絶えても、現場の状況は途絶えない」——災害時の避難所状況を収集・可視化するOffline First型の報告プラットフォーム。通信断時はLoRaで最低限の状況を本部へ届けます。",
-    tech: ["React 19", "Vite", "FastAPI", "PostgreSQL", "AWS", "Terraform", "LoRa (ESP32)"],
+    tech: ["React 19", "Vite (PWA)", "FastAPI", "Python", "PostgreSQL", "GitHub Actions", "LoRa (920MHz)"],
     image: { src: "/tsunagu-hero.png", alt: "TSUNAGU メインビジュアル" },
     href: "/tsunagu",
   },
