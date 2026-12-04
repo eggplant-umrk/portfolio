@@ -6,7 +6,7 @@ import { GITHUB_URL, NAME_EN, NAME_JA, X_URL } from "./profile";
 export const SITE_URL = "https://eggplant-portfolio-rho.vercel.app";
 export const SITE_NAME = `${NAME_JA} (${NAME_EN}) | Front-End Developer Portfolio`;
 export const SITE_DESCRIPTION =
-  "愛知工業大学で電気電子工学を専攻する29卒のフロントエンドエンジニア、梅澤陸のポートフォリオ。React Native・Figmaを中心に、ハッカソンでの受賞作品（TSUNAGU、TrailDrop、muscloop、KOKUDO、Taleglot）と、個人開発の作品（チャレンジ掲示板）を紹介しています。";
+  "愛知工業大学で電気電子工学を専攻する29卒のフロントエンドエンジニア、梅澤陸のポートフォリオ。React Native・Figmaを中心に、ハッカソンでの受賞作品（TSUNAGU、TrailDrop、muscloop、KOKUDO）と、個人開発の作品（チャレンジ掲示板）を紹介しています。";
 
 // ページの絶対 URL。トップだけ末尾に / を付け、詳細ページは付けない（canonical・og:url・sitemap で同じ形にそろえる）
 export function pageUrl(path: string): string {

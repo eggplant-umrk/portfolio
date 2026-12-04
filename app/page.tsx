@@ -397,7 +397,7 @@ const WorkCard = ({ work, featured = false }: { work: Work; featured?: boolean }
               ))
             : work.title}
         </h3>
-        {/* 767px 以下: 詳細ページがあるカードは説明文を 3 行で切る（続きは詳細ページで読める）。Taleglot は全文のまま */}
+        {/* 767px 以下: 詳細ページがあるカードは説明文を 3 行で切る（続きは詳細ページで読める）。詳細ページがないカードは全文のまま */}
         <p className={`${work.href ? "max-md:line-clamp-3 " : ""}text-[14px] max-md:text-[15px] leading-[1.8] text-chip-soft mt-4`}>{work.description}</p>
         <div className="flex flex-wrap gap-2 mt-5">
           {work.tech.map((tech, i) => (
