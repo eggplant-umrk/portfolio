@@ -38,7 +38,7 @@ export const worksData: Work[] = [
     award: "HACK STAGE 3 最優秀賞受賞",
     description:
       "目的地へ向かう旅行者のルートと通過時間から、その途中で受け取れる地域の商品を見つけ、予約・受取までをつなげるサービス。旅行者は出発地・目的地・出発時間を入力すると、ルート上の地域商品を確認でき、予約後に発行されるQRコードを使って道の駅などの無人受取ロッカーで商品を受け取れる。「わざわざ寄る」のではなく「通り道だから寄れる」ことで、いつもの旅に地域との接点をつくることを目指す。",
-    tech: ["React", "Vite", "Tailwind CSS", "Python", "FastAPI", "Supabase", "PostgreSQL", "Google Routes API", "Google Maps", "qrcode.react"],
+    tech: ["React 18", "Vite", "Tailwind CSS", "FastAPI", "Supabase", "Google Routes API", "qrcode.react", "jsQR", "GitHub Actions", "Render"],
     image: { src: "/traildrop-hero.png", alt: "TrailDrop メインビジュアル" },
     href: "/traildrop",
   },

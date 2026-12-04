@@ -3,9 +3,23 @@ import BoardSwitch from "../components/BoardSwitch";
 import { workMetadata, workJsonLd } from "../lib/seo";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import ContactLinks from "../components/ContactLinks";
+import ContactLinks, { ContactIcon } from "../components/ContactLinks";
 import RevealInit from "../components/RevealInit";
 import YouTubeEmbed from "../components/YouTubeEmbed";
+
+// リポジトリ（eggplant-umrk/TrailDrop）の README の「主な機能」
+const features = [
+  "出発地・目的地を指定したルート分析",
+  "ルート上の受取地点と到着予定時刻の表示",
+  "地域の商品の一覧と在庫の表示",
+  "2時間単位の受取時間帯を指定した予約",
+  "予約完了時の QR コードの発行",
+  "スタッフ画面での QR の読み取りと受取完了の処理",
+  "予約の確認・キャンセル",
+  "デモモード",
+];
+
+const techStack = ["React 18", "Vite", "Tailwind CSS", "FastAPI", "Supabase", "Google Routes API", "qrcode.react", "jsQR", "GitHub Actions", "Render"];
 
 // 検索向け: title「作品名 | 梅澤 陸 (Riku Umezawa)」、description は Overview の最初の 1 文、canonical / og / twitter
 const work = {
@@ -40,8 +54,11 @@ export default function TraildropDetail() {
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 text-silk">
             TrailDrop
           </h1>
-          <p className="text-xl text-silk-soft max-w-2xl leading-relaxed mb-12">
+          <p className="text-xl text-silk-soft max-w-2xl leading-relaxed mb-4">
             「わざわざ寄る」のではなく「通り道だから寄れる」——旅のルート上で地域の商品を見つけ、予約・受取までをつなげるサービス。
+          </p>
+          <p className="font-mono text-[12px] tracking-[0.1em] text-silk-label mb-12">
+            HACK STAGE 3 ／ 開発期間 2026年9月 ／ 3人チーム
           </p>
         </div>
 
@@ -60,19 +77,6 @@ export default function TraildropDetail() {
       {/* ＝＝＝ プロジェクト詳細 ＝＝＝ */}
       <article className="w-full px-8 md:px-24 max-w-4xl mx-auto space-y-24 flex-grow">
 
-        {/* デモ動画 */}
-        <section className="reveal reveal-detail" data-reveal-margin="-100px">
-          <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            Demo
-          </h2>
-          <p className="text-silk-soft font-noto leading-relaxed mb-8">
-            実際の操作画面は、こちらのデモ動画でご覧いただけます。
-          </p>
-          <div className="w-full rounded-3xl overflow-hidden shadow-sm border border-line bg-board-outer aspect-video relative">
-            <YouTubeEmbed id="GyfnruzfmHI" title="TrailDrop Demo" />
-          </div>
-        </section>
-
         {/* 1. プロジェクト概要 */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
@@ -89,30 +93,35 @@ export default function TraildropDetail() {
               HACK STAGE 3にて最優秀賞を受賞しました。
             </p>
           </div>
+          <h3 className="text-lg font-bold text-silk mt-10 mb-4">主な機能</h3>
+          <ul className="list-disc list-inside text-silk-soft font-noto leading-relaxed space-y-2">
+            {features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
         </section>
 
-        {/* 2. チーム開発と役割 */}
+        {/* 2. チーム開発と役割（役割と人数） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Team & Roles
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
               <h3 className="text-lg font-bold text-silk mb-4">Frontend / UI・UX</h3>
-              <p className="text-silk-soft">画面設計・フロントエンド実装</p>
+              <p className="text-silk-soft">
+                1人（私）。サービスの要件定義から画面設計・フロントエンド実装までを担当
+              </p>
             </div>
             <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
               <h3 className="text-lg font-bold text-silk mb-4">Backend</h3>
-              <p className="text-silk-soft">APIの設計・実装</p>
+              <p className="text-silk-soft">1人。API の設計・実装</p>
             </div>
             <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
               <h3 className="text-lg font-bold text-silk mb-4">Infra / DB / Review</h3>
-              <p className="text-silk-soft">インフラ・データベース構築とコードレビュー</p>
+              <p className="text-silk-soft">1人。インフラ・データベース構築とコードレビュー</p>
             </div>
           </div>
-          <p className="text-silk-soft font-noto leading-relaxed">
-            Frontend/UI・UX担当、Backend担当、Infra/DB/Review担当の3人体制で開発しました。私はFrontend/UI・UX・要件定義の担当として、サービスの要件定義から画面設計・フロントエンド実装までを担当しました。
-          </p>
         </section>
 
         {/* 3. システム構成 */}
@@ -120,41 +129,36 @@ export default function TraildropDetail() {
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Architecture & Tech Stack
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Front-end</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>React</li>
-                <li>Vite</li>
-                <li>Tailwind CSS</li>
-                <li>qrcode.react</li>
-              </ul>
-            </div>
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Back-end & DB</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>Python / FastAPI</li>
-                <li>Supabase</li>
-                <li>PostgreSQL</li>
-              </ul>
-            </div>
-            <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
-              <h3 className="text-lg font-bold text-silk mb-4">Maps & Routing</h3>
-              <ul className="list-disc list-inside text-silk-soft space-y-2">
-                <li>Google Routes API</li>
-                <li>Google Maps</li>
-              </ul>
-            </div>
+          <div className="flex flex-wrap gap-2 mb-8">
+            {techStack.map((tech) => (
+              <span key={tech} className="font-mono text-[12px] text-silk-muted border border-line rounded-[3px] px-2 py-1">
+                {tech}
+              </span>
+            ))}
           </div>
-          <p className="text-silk-soft font-noto leading-relaxed">
-            フロントエンドはReactとVite、Tailwind CSSで構築し、予約後の受取用QRコードはqrcode.reactで生成しています。バックエンドはPython(FastAPI)で実装し、データはSupabase(PostgreSQL)で管理しています。Google Routes APIで出発地から目的地までのルートと通過時刻を求め、受取地点へはGoogle Mapsで案内します。
+          <p className="text-silk-soft font-noto leading-relaxed mb-8">
+            画面は React 18 と Vite、Tailwind CSS で作り、予約後の受取用の QR コードは qrcode.react で発行して、スタッフ画面では jsQR で読み取ります。出発地と目的地を入れると、FastAPI の API が Google Routes API で所要時間と通過予定時刻を計算し、受取地点へは Google Maps で案内します。商品・在庫・予約は Supabase（PostgreSQL）に保存し、API は Render で動かしています。テストとビルドは GitHub Actions で実行します。
+          </p>
+          {/* スマホ幅では図の文字が小さくなるので、押すと原寸の画像（public/traildrop-architecture.png）を別のタブで開く */}
+          <a href="/traildrop-architecture.png" target="_blank" rel="noopener noreferrer" className="block bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
+            <Image
+              src="/traildrop-architecture.png"
+              alt="TrailDrop の構成図。旅行者が画面（React 18 と Vite）で出発地と目的地を入れると、Render で動く FastAPI の API が Google Routes API でルートを計算し、予約を Supabase に保存する。予約が完了すると qrcode.react で QR コードを発行し、Google Maps で受取地点へ案内する。スタッフはスタッフの画面の jsQR でカメラから QR を読み、API に受取の完了を送る。テストとビルドは GitHub Actions"
+              width={1764}
+              height={2118}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="w-full h-auto object-contain rounded-xl"
+            />
+          </a>
+          <p className="text-sm max-md:text-[15px] text-silk-label mt-4 text-center">
+            図を押すと、大きく表示します。
           </p>
         </section>
 
-        {/* 4. 実際の画面（TrailDrop独自セクション：画面キャプチャを補足画像として挿入） */}
+        {/* 4. 実際の画面（画面キャプチャをまとめた画像） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            User Flow
+            Screens
           </h2>
           <div className="prose prose-lg text-silk-soft font-noto leading-relaxed space-y-6">
             <p>
@@ -192,7 +196,20 @@ export default function TraildropDetail() {
           </div>
         </section>
 
-        {/* 6. 振り返り */}
+        {/* 基準（チャレンジ掲示板）にない節: デモ動画 */}
+        <section className="reveal reveal-detail" data-reveal-margin="-100px">
+          <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
+            Demo
+          </h2>
+          <p className="text-silk-soft font-noto leading-relaxed mb-8">
+            実際の操作画面は、こちらのデモ動画でご覧いただけます。
+          </p>
+          <div className="w-full rounded-3xl overflow-hidden shadow-sm border border-line bg-board-outer aspect-video relative">
+            <YouTubeEmbed id="GyfnruzfmHI" title="TrailDrop Demo" />
+          </div>
+        </section>
+
+        {/* 基準にない節: 振り返り */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
             Reflections - HACK STAGE 3を終えて
@@ -207,30 +224,30 @@ export default function TraildropDetail() {
           </div>
         </section>
 
-        {/* 7. GitHubへのスーパーリンク */}
+        {/* 6. リンク（公開しているリポジトリ。動いているサイトのボタンは置かない） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <div className="bg-board-outer border border-line rounded-3xl p-8 md:p-12 shadow-sm flex flex-col items-center text-center">
-            <h2 className="text-2xl md:text-3xl font-black mb-4 text-silk tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-black mb-8 text-silk tracking-tight">
               Explore the Code
             </h2>
-            <p className="text-silk-soft font-noto leading-relaxed mb-8 max-w-2xl">
-              ソースコードは現在公開準備中です。
-            </p>
-            {/* TODO: リポジトリURLが決まったら href を設定してコメントアウトを外す
-            <a
-              href=""
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
-            >
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" className="group-hover:rotate-12 transition-transform duration-300">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              View on GitHub
-            </a>
-            */}
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="https://github.com/eggplant-umrk/TrailDrop"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
+              >
+                <ContactIcon kind="github" size={28} className="group-hover:rotate-12 transition-transform duration-300" />
+                GitHub
+              </a>
+            </div>
           </div>
         </section>
+
+        {/* クレジット */}
+        <p className="font-mono text-[11px] max-lg:text-[12px] tracking-[0.1em] text-silk-label text-center">
+          構成図：stack-diagram（MIT）で作成 ／ ロゴは各社の商標
+        </p>
 
         {/* ＝＝＝ 下部の戻るリンク ＝＝＝ */}
         <div className="reveal reveal-detail pt-16 pb-8 flex justify-center" data-reveal-margin="-50px">
