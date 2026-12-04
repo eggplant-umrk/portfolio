@@ -20,7 +20,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/muscloop": "2026-11-04",
   "/traildrop": "2026-11-04",
   "/kokudo": "2026-12-05",
-  "/challenge-board": "2026-12-04",
+  "/challenge-board": "2026-12-05",
 };
 
 // ページごとの title / description / canonical / og / twitter をまとめて作る。

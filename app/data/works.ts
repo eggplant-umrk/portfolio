@@ -25,7 +25,7 @@ export const worksData: Work[] = [
   {
     ref: "U102",
     title: "KOKUDO",
-    award: "100Program 優秀インタビュー賞・オーディエンス賞 受賞",
+    award: "100Program 優秀インタビュー賞・オーディエンス賞 受賞 ／ Google Play で公開中",
     description:
       "実際に走った距離を全国の国道に重ね、キャラクターとともに目標期日までの完走を目指す、ランニング・ウォーキング記録アプリです。",
     tech: ["Flutter (Dart)", "SQLite", "Firebase Authentication", "Cloud Firestore", "GitHub Actions", "Remotion"],
