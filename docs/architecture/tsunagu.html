@@ -201,7 +201,7 @@ svg.edges { width: 1120px; height: 740px; }
       <div class="kicker">TSUNAGU / 構成図 / 2026-12-05</div>
       <h1>TSUNAGU のしくみ</h1>
     </div>
-    <p class="lede">現場と本部の画面は React と Vite の PWA で、送れなかった報告は端末に保存して、つながったら送り直します。インターネットが使えないときは、T-Beam が LoRa（920MHz）で最低限の情報を送り、本部の PC で動く Python のゲートウェイが API に届けます。点線の枠の AWS は、いまは停止しています。</p>
+    <p class="lede">現場と本部の画面は React と Vite の PWA で、送れなかった報告は端末に保存して、つながったら送り直します。通信が戻らないときは、職員が T-Beam の非常用 Wi-Fi に手動でつなぎ、専用のフォームから LoRa（920MHz）で最低限の情報を送ります。本部の PC で動く Python のゲートウェイが、それを API に届けます。点線の枠の AWS は、いまは停止しています。</p>
   </header>
 
   <div class="scroller">
@@ -231,7 +231,7 @@ svg.edges { width: 1120px; height: 740px; }
       <text class="el a" x="740" y="352" text-anchor="middle">保存</text>
       <!-- emergency route: Wi-Fi form -> LoRa -> receiver -> gateway -> API -->
       <path class="e" d="M110 436 V590 H254" marker-end="url(#ar)"/>
-      <text class="el a" x="190" y="582" text-anchor="middle">非常時は Wi-Fi</text>
+      <text class="el a" x="190" y="582" text-anchor="middle">非常用 Wi-Fi</text>
       <path class="e" d="M326 590 H434" marker-end="url(#ar)"/>
       <text class="el a" x="380" y="582" text-anchor="middle">LoRa 920MHz</text>
       <path class="e" d="M506 590 H614" marker-end="url(#ar)"/>

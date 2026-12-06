@@ -82,7 +82,7 @@ export default function TsunaguDetail() {
           </h2>
           <div className="prose prose-lg text-silk-soft font-noto leading-relaxed space-y-6">
             <p>
-              TSUNAGUは、災害時に避難所の状況を収集・可視化するOffline First型の報告プラットフォームです。「通信が途絶えても、現場の状況は途絶えない」をコンセプトに、通常時はスマートフォンやPCから詳細な現場報告を送信し、通信が途絶えた場合は端末内に報告を保存して復旧後に自動で再送します。それでも通信が長時間回復しない場合は、LoRaという長距離無線を使って、最低限の状況だけを本部へ届けます。
+              TSUNAGUは、災害時に避難所の状況を収集・可視化するOffline First型の報告プラットフォームです。「通信が途絶えても、現場の状況は途絶えない」をコンセプトに、通常時はスマートフォンやPCから詳細な現場報告を送信し、通信が途絶えた場合は端末内に報告を保存して復旧後に自動で再送します。それでも通信が長時間回復しない場合は、職員がT-Beamの非常用Wi-Fiに手動でつなぎ、LoRaという長距離無線を使って、最低限の状況だけを本部へ届けます。
             </p>
             <p>
               THE HACK 2026(東海予選)で1位を通過し、本選では「デジタルフォルン賞」「副大賞」をダブル受賞しました。受賞特典として、2026年11月24日にTOKYO FMホールで開催されたVORN Challenge 2026本戦へのシード出場権も獲得しています。
@@ -99,7 +99,7 @@ export default function TsunaguDetail() {
         {/* 2. チーム開発と役割（役割と人数） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            Team & Roles
+            Team cpy & Roles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
@@ -128,15 +128,15 @@ export default function TsunaguDetail() {
             ))}
           </div>
           <p className="text-silk-soft font-noto leading-relaxed mb-8">
-            現場と本部の画面は React 19 と Vite で作った PWA で、送れなかった報告は端末に保存し、つながったら自動で送り直します。API は FastAPI で、データは PostgreSQL に保存し、React のビルド結果も同じコンテナから配信します。本番は Terraform で作った AWS（ECS Express Mode、RDS、ECR、Cognito、SSM Parameter Store、CloudWatch Logs）の上で動かし、GitHub Actions からデプロイしていました。インターネットが使えないときは、LILYGO T-Beam（ESP32 + SX1276、RadioLib）が 920MHz 帯の LoRa で最低限の情報を送り、本部の PC で動く Python のゲートウェイが USB シリアルで受けて API に届けます。現在は AWS を停止しています。
+            現場と本部の画面は React 19 と Vite で作った PWA で、送れなかった報告は端末に保存し、つながったら自動で送り直します。API は FastAPI で、データは PostgreSQL に保存し、React のビルド結果も同じコンテナから配信します。本番は Terraform で作った AWS（ECS Express Mode、RDS、ECR、Cognito、SSM Parameter Store、CloudWatch Logs）の上で動かし、GitHub Actions からデプロイしていました。インターネットが使えないときは、職員が LILYGO T-Beam（ESP32 + SX1276、RadioLib）の非常用 Wi-Fi に手動でつなぎ、専用のフォームから 920MHz 帯の LoRa で最低限の情報を送ります。本部の PC で動く Python のゲートウェイが USB シリアルで受けて API に届けます。保存・再送と LoRa は、自動では切り替わりません。現在は AWS を停止しています。
           </p>
           {/* スマホ幅では図の文字が小さくなるので、押すと原寸の画像（public/tsunagu-architecture.png）を別のタブで開く */}
           <a href="/tsunagu-architecture.png" target="_blank" rel="noopener noreferrer" className="block bg-board-outer p-4 md:p-8 rounded-2xl border border-line shadow-sm">
             <Image
               src="/tsunagu-architecture.png"
-              alt="TSUNAGU の構成図。職員は画面（React 19 と Vite の PWA）から報告し、AWS の ECS Express Mode で動く FastAPI の API が RDS（PostgreSQL）に保存する。非常時は職員が T-Beam 送信機に Wi-Fi でつなぎ、LoRa 920MHz で本部の T-Beam 受信機に送り、USB シリアルで受けた Python のゲートウェイが API に送る。GitHub Actions が Terraform を実行し、Docker のイメージを ECR に push してデプロイする。AWS には Cognito、SSM、CloudWatch Logs もある。AWS は停止中"
+              alt="TSUNAGU の構成図。職員は画面（React 19 と Vite の PWA）から報告し、AWS の ECS Express Mode で動く FastAPI の API が RDS（PostgreSQL）に保存する。非常時は職員が T-Beam 送信機の非常用 Wi-Fi に手動でつなぎ、専用のフォームから LoRa 920MHz で本部の T-Beam 受信機に送り、USB シリアルで受けた Python のゲートウェイが API に送る。GitHub Actions が Terraform を実行し、Docker のイメージを ECR に push してデプロイする。AWS には Cognito、SSM、CloudWatch Logs もある。AWS は停止中"
               width={2336}
-              height={2054}
+              height={2098}
               sizes="(min-width: 1024px) 896px, 100vw"
               className="w-full h-auto object-contain rounded-xl"
             />
@@ -155,7 +155,7 @@ export default function TsunaguDetail() {
           </h2>
           <div className="prose prose-lg text-silk-soft font-noto leading-relaxed space-y-6">
             <p>
-              通信状態を自動検知し、人の判断を待たずに送信手段を切り替えるOffline First設計にこだわりました。LoRaで送れる情報量はごくわずかなため、避難所コード・時刻・人数・水在庫・緊急度・要請コードの6項目に絞り、実測37〜44バイトまでパケットを軽量化しました。
+              通信状態を自動で判定して画面に示し、通信が戻らないときはT-Beamの非常用Wi-Fiを案内するOffline First設計にこだわりました。送り方は自動では切り替えず、LoRaは職員が非常用Wi-Fiに手動でつないで、専用のフォームから送ります。LoRaで送るパケット（Emergency Packet v2）は最大131バイトで、人数・水在庫・緊急度・要請コードに加えて、端末ID・通し番号・時刻・署名を含みます。報告者名やメモなどの詳細・個人情報は載せません。
             </p>
             <p>
               また、緊急度の高い報告から優先的に電波に乗せる設計や、複数の本部PCが同時に運用されてもインシデントの対応状況が正しく同期される仕組みも実装しました。
@@ -173,7 +173,7 @@ export default function TsunaguDetail() {
             />
           </div>
           <p className="text-sm max-md:text-[15px] text-silk-label mt-4 text-center">
-            通信状態(オンライン/オフライン/LoRa)に応じて表示を切り替える現場報告フォームと本部ダッシュボード
+            通信状態(オンライン/オフライン)を表示し、通信が戻らないときはT-Beamの非常用Wi-Fiを案内する現場報告フォームと本部ダッシュボード
           </p>
         </section>
 

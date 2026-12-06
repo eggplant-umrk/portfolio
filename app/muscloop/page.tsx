@@ -96,7 +96,7 @@ export default function MuscloopDetail() {
         {/* 2. チーム開発と役割（役割と人数） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <h2 className="text-2xl font-bold border-b-2 border-silk pb-4 mb-8 text-silk">
-            Team & Roles
+            Team cpy & Roles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-board-outer p-8 rounded-2xl border border-line shadow-sm">
