@@ -434,8 +434,9 @@ const WorkCard = ({ work, featured = false }: { work: Work; featured?: boolean }
   );
 };
 
-// Works のグリッドで横幅いっぱいにするカード: 1件目と、2列の最後の段に1枚だけ残る最後のカード
-const isWideCard = (index: number, total: number) => index === 0 || (index === total - 1 && (total - 1) % 2 === 1);
+// Works のグリッドで横幅いっぱいにするカード: 件数が奇数のときの1件目だけ。
+// 偶数のときは横幅いっぱいのカードを作らず、すべて2枚ずつの段にする（最後の段に1枚だけ残らないように）
+const isWideCard = (index: number, total: number) => index === 0 && total % 2 === 1;
 
 export default function Home() {
   return (
@@ -715,8 +716,8 @@ export default function Home() {
           <SpineBranch cls="spine-part--c" refName="C1" value="100n" net="GND" left={10.5} width={14} top={-47} pinTop={3.5} pinBottom={26.5} />
           <SectionTitle part="U3" index="03" title="Selected Works" fid="FID2" />
 
-          {/* 1件目は横幅いっぱい、2件目からは2列（スマホは1列）。2件目からの数が奇数で最後の段が1枚だけになるときは、
-              その最後の1枚も横幅いっぱいにする（件数が変わっても配列の位置から決まる）。端子が左右に 10px はみ出すぶん横の余白を確保 */}
+          {/* 2列（スマホは1列）。件数が奇数のときだけ1件目を横幅いっぱいにして、残りを2枚ずつの段にそろえる
+              （件数が変わっても isWideCard で決まる）。端子が左右に 10px はみ出すぶん横の余白を確保 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-[56px] gap-x-[64px] px-[10px]">
             {worksData.map((work, i) => {
               const wide = isWideCard(i, worksData.length);

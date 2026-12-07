@@ -6,7 +6,7 @@ import { GITHUB_URL, NAME_EN, NAME_JA, X_URL } from "./profile";
 export const SITE_URL = "https://eggplant-portfolio-rho.vercel.app";
 export const SITE_NAME = `${NAME_JA} (${NAME_EN}) | Front-End Developer Portfolio`;
 export const SITE_DESCRIPTION =
-  "愛知工業大学で電気電子工学を専攻する29卒のフロントエンドエンジニア、梅澤陸のポートフォリオ。React Native・Figmaを中心に、ハッカソンでの受賞作品（TSUNAGU、TrailDrop、muscloop、KOKUDO）と、個人開発の作品（チャレンジ掲示板）を紹介しています。";
+  "愛知工業大学で電気電子工学を専攻する29卒のフロントエンドエンジニア、梅澤陸のポートフォリオ。React Native・Figmaを中心に、ハッカソンでの受賞作品（TSUNAGU、TrailDrop、muscloop、KOKUDO）と、個人開発の作品（branchat、チャレンジ掲示板）を紹介しています。";
 
 // ページの絶対 URL。トップだけ末尾に / を付け、詳細ページは付けない（canonical・og:url・sitemap で同じ形にそろえる）
 export function pageUrl(path: string): string {
@@ -15,11 +15,12 @@ export function pageUrl(path: string): string {
 
 // ページごとの「内容を最後に変えた日」（sitemap の lastModified）。本文や画像を変えたら、そのページの日付を更新する
 export const PAGE_DATES: Record<string, string> = {
-  "/": "2026-12-05",
+  "/": "2026-12-08",
   "/tsunagu": "2026-12-05",
   "/muscloop": "2026-12-05",
   "/traildrop": "2026-12-05",
   "/kokudo": "2026-12-05",
+  "/branchat": "2026-12-08",
   "/challenge-board": "2026-12-05",
 };
 

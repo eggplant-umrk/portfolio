@@ -54,6 +54,16 @@ export const worksData: Work[] = [
   },
   {
     ref: "U105",
+    title: "branchat",
+    award: "Google AI Challenge・デプロイナウコンテスト 応募中 ／ 個人開発",
+    description:
+      "Slackの代わりに使える、決まったことが流れないチャット。話題ごとに話し合いを分け、AIが作った「決定・やること・保留」の下書きを人が確かめて反映すると、チームの「決まったことの一覧」に残ります。",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini API", "Playwright", "GitHub Actions", "ロリポップ！デプロイナウ"],
+    image: { src: "/branchat-hero.webp", alt: "branchat メインビジュアル" },
+    href: "/branchat",
+  },
+  {
+    ref: "U106",
     title: "チャレンジ掲示板",
     titleParts: ["チャレンジ", "掲示板"],
     award: "個人開発",
