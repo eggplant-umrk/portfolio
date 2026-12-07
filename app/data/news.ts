@@ -1,6 +1,7 @@
 // ＝＝＝ Activity & News の一覧（新しい順。トップページの NewsList に渡す） ＝＝＝
 export const newsData = [
   { date: "2026/12/04", text: "チャレンジ掲示板を公開" },
+  { date: "2026/11/29", text: "branchat を Google AI Challenge・デプロイナウコンテストに応募" },
   { date: "2026/11/29", text: "シス研50周年OBOG会 参加" },
   { date: "2026/11/24", text: "VORN Challenge 2026 本戦 参加" },
   { date: "2026/11/21-22", text: "LayerX 自律型AI Agentハッカソン 参加" },

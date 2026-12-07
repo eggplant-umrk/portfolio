@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PAGE_DATES, pageUrl } from "./lib/seo";
 
-// /sitemap.xml: トップと詳細ページ 5 つ（404 や OGP 画像は含めない）。
+// /sitemap.xml: トップと詳細ページ 6 つ（404 や OGP 画像は含めない）。
 // lastModified はページごとの「内容を最後に変えた日」（app/lib/seo.ts の PAGE_DATES）。URL の形（トップだけ末尾 /）は canonical と同じ
 export default function sitemap(): MetadataRoute.Sitemap {
   return Object.entries(PAGE_DATES).map(([path, date]) => ({
