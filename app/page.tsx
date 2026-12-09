@@ -367,6 +367,27 @@ const SpineBranch = ({ cls, refName, value, print, net, left, top, width, pinTop
   </span>
 );
 
+// 受賞の行: awardKeep の言葉を inline-block にして、言葉の途中で折り返さないようにする（それ以外の文字はそのまま。文は award のまま）
+const renderAward = (award: string, keep?: string[]): ReactNode => {
+  if (!keep?.length) return award;
+  const parts: ReactNode[] = [];
+  let text = "";
+  for (let i = 0; i < award.length; ) {
+    const word = keep.find((w) => award.startsWith(w, i));
+    if (word) {
+      if (text) parts.push(text);
+      text = "";
+      parts.push(<span key={i} className="inline-block">{word}</span>);
+      i += word.length;
+    } else {
+      text += award[i];
+      i += 1;
+    }
+  }
+  if (text) parts.push(text);
+  return parts;
+};
+
 // ＝＝＝ IC チップ型の作品カード（詳細ページがあるものはカード全体がリンク） ＝＝＝
 const WorkCard = ({ work, featured = false }: { work: Work; featured?: boolean }) => {
   const inner = (
@@ -386,7 +407,7 @@ const WorkCard = ({ work, featured = false }: { work: Work; featured?: boolean }
         <span className="chip-notch" aria-hidden="true" />
         <span className="chip-pin1" aria-hidden="true" />
         <p className="font-mono text-[12px] tracking-[0.12em] text-chip-label">{work.ref}</p>
-        <p className="text-[13px] max-md:text-[15px] font-bold text-chip-led mt-3">{work.award}</p>
+        <p className="text-[13px] max-md:text-[15px] font-bold text-chip-led mt-3">{renderAward(work.award, work.awardKeep)}</p>
         <h3 className="font-display font-bold text-[34px] leading-tight text-chip-text mt-2">
           {/* titleParts がある作品名（日本語）は、区切りごとに inline-block にして、区切りの位置でだけ折り返す */}
           {work.titleParts
