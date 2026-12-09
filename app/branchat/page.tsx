@@ -261,7 +261,9 @@ export default function BranchatDetail() {
               </a>
             </div>
             <p className="text-sm max-md:text-[15px] text-silk-label mt-6">
-              「デモで入る」で登録なしで試せます。
+              {/* 375px で「す。」だけが次の行に出ないよう、かたまりごとに inline-block にして区切りでだけ折り返す */}
+              <span className="inline-block">「デモで入る」で</span>
+              <span className="inline-block">登録なしで試せます。</span>
             </p>
           </div>
         </section>
