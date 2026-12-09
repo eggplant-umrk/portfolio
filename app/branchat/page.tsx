@@ -3,7 +3,7 @@ import BoardSwitch from "../components/BoardSwitch";
 import { workMetadata, workJsonLd } from "../lib/seo";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import ContactLinks from "../components/ContactLinks";
+import ContactLinks, { ContactIcon } from "../components/ContactLinks";
 import RevealInit from "../components/RevealInit";
 import YouTubeEmbed from "../components/YouTubeEmbed";
 
@@ -227,11 +227,11 @@ export default function BranchatDetail() {
           </div>
         </section>
 
-        {/* 6. リンク（GitHub は置かない） */}
+        {/* 6. リンク（公開版・公開用のリポジトリ・デモ動画） */}
         <section className="reveal reveal-detail" data-reveal-margin="-100px">
           <div className="bg-board-outer border border-line rounded-3xl p-8 md:p-12 shadow-sm flex flex-col items-center text-center">
             <h2 className="text-2xl md:text-3xl font-black mb-8 text-silk tracking-tight">
-              Explore the App
+              Explore the Code
             </h2>
             <div className="flex flex-wrap justify-center gap-4">
               <a
@@ -241,6 +241,15 @@ export default function BranchatDetail() {
                 className="flex items-center gap-3 bg-silk text-board px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-md"
               >
                 公開版を開く
+              </a>
+              <a
+                href="https://github.com/eggplant-umrk/branchat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 border-2 border-silk text-silk px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300"
+              >
+                <ContactIcon kind="github" size={28} className="group-hover:rotate-12 transition-transform duration-300" />
+                GitHub
               </a>
               <a
                 href="https://youtu.be/q9DoiC5J-h0"
