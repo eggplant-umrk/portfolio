@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import Header from "./components/Header"; // ナビ（スマホのメニュー開閉を持つ）
-import HeroCircuit from "./components/HeroCircuit"; // Hero の回路（マイコン U10 とまわりの部品）
+import HeroCircuit from "./components/HeroCircuit"; // Hero の基板（マイコン U1 とまわりの部品）
 import Opening from "./components/Opening"; // 初回訪問のオープニング
 import NewsList from "./components/NewsList"; // News の「もっと見る」
 import PageEffects from "./components/PageEffects"; // 表示域の監視・パララックス・画面外の停止
