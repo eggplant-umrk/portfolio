@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
 // ネットごとの表示値（Hero の回路 components/HeroCircuit.tsx と、左のスパインの接続に合わせる）
 //   +3V3: 電源 / GND / RST: リセット解除後は R7 のプルアップで High / INT: R2 のプルアップで High / BTN: 押していない間は R1 のプルアップで High
 //   SWDIO・SWCLK: 書き込み器をつないでいない間は、マイコンの中のプルアップで High・プルダウンで Low
-//   OUT2・LED2: D2 は点いたまま（出力 High / LED の順方向電圧） / NC: 未接続ピン
+//   OUT2・LED2: D2 は点いたまま（出力 High / LED の順方向電圧）
 const NET_VALUE: Record<string, string> = {
   "+3V3": "3.30 V",
   GND: "0.00 V",
@@ -21,8 +21,9 @@ const NET_VALUE: Record<string, string> = {
   SWCLK: "0.00 V",
   OUT2: "3.30 V",
   LED2: "2.00 V",
-  NC: "-- V",
 };
+// 使っていない入出力（PA0〜PB8）: 浮かせないように、出力の Low にしてある
+const UNUSED_IO = /^P[AB]\d$/;
 
 // 動いているネットの波形（幅 120px を 1 周期として 2 周期分を描き、左へ流す）。High = y 4、Low = y 20
 // I2C: 0x3C への書き込み（0111100 + W）。Hero の回路の線を流れる光と同じ信号
@@ -96,7 +97,7 @@ export default function ProbeCursor() {
         } else {
           wave.hidden = true;
           value.hidden = false;
-          value.textContent = net ? (NET_VALUE[net] ?? "-- V") : "-- V";
+          value.textContent = NET_VALUE[net] ?? (UNUSED_IO.test(net) ? "0.00 V" : "-- V");
         }
       }
     };
