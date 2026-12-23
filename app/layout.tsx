@@ -86,7 +86,7 @@ export default function RootLayout({
                自動で決めた色は保存しない（保存するのは本人が切り替えボタンを押したときだけ）。
             2) 初回訪問: sessionStorage が無くハッシュも無ければ <html data-intro="play"> を付けてオープニングを出す。
             訪問済みフラグの書き込みは app/page.tsx のマウント時（従来どおり）
-            3) レイヤー表示: localStorage "portfolio_layers"（空白区切り。fcu / bcu / silks / edge のみ有効）を
+            3) レイヤー表示: localStorage "portfolio_layers_v2"（空白区切り。fcu / bcu / silks / edge のみ有効）を
                <html data-layers> に反映し、リロード時にちらつかないようにする */}
         <script
           dangerouslySetInnerHTML={{
@@ -95,7 +95,7 @@ export default function RootLayout({
               'if(b!=="green"&&b!=="blue"&&b!=="white"){b=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"green":"white"}' +
               'if(b==="green"||b==="blue"){document.documentElement.setAttribute("data-board",b);var m=document.querySelector("meta[name=theme-color]");if(m){m.setAttribute("content",b==="green"?"#0D2E22":"#10325A")}}}catch(e){}' +
               'try{if(!sessionStorage.getItem("portfolio_visited")&&!location.hash){document.documentElement.setAttribute("data-intro","play")}}catch(e){}' +
-              'try{var l=localStorage.getItem("portfolio_layers");if(typeof l==="string"){var v=l.split(" ").filter(function(t){return t==="fcu"||t==="bcu"||t==="silks"||t==="edge"});document.documentElement.setAttribute("data-layers",v.join(" "))}}catch(e){}',
+              'try{var l=localStorage.getItem("portfolio_layers_v2");if(typeof l==="string"){var v=l.split(" ").filter(function(t){return t==="fcu"||t==="bcu"||t==="silks"||t==="edge"});document.documentElement.setAttribute("data-layers",v.join(" "))}}catch(e){}',
           }}
         />
       </head>

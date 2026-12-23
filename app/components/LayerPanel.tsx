@@ -4,19 +4,19 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 
 // ＝＝＝ 基板 CAD（KiCad）風のレイヤー表示切り替え（トップページ、1024px 以上のみ）＝＝＝
 // 表示中のレイヤー名を <html data-layers="fcu silks edge"> に空白区切りで持ち、CSS（globals.css の
-// html:not([data-layers~="…"]) .layer-… ）で表示・非表示を切り替える。選択は localStorage "portfolio_layers" に保存し、
+// html:not([data-layers~="…"]) .layer-… ）で表示・非表示を切り替える。選択は localStorage "portfolio_layers_v2" に保存し、
 // 描画前の適用は app/layout.tsx の <head> のインラインスクリプトが行う（既定は fcu / silks / edge が表示、bcu は非表示）。
 // 部品の本体（IC・抵抗・コンデンサ・LED）と本文・ナビ・ボタンはどのレイヤーにも属さず、常に表示する。
 export const LAYERS = [
   { id: "fcu", name: "F.Cu", color: "#C83434", label: "表の銅（配線・パッド・ビア）" },
-  { id: "bcu", name: "B.Cu", color: "#4D7FC4", label: "裏の銅（ビアをつなぐ配線）" },
-  { id: "silks", name: "F.SilkS", color: "#F2EDA1", label: "シルク（部品番号・ネット名・枠）" },
+  { id: "bcu", name: "B.Cu", color: "#4D7FC4", label: "裏の銅（ビアをつなぐ配線。透かして表示）" },
+  { id: "silks", name: "F.SilkS", color: "#F2EDA1", label: "シルク（部品番号・外形線・枠）" },
   { id: "edge", name: "Edge.Cuts", color: "#D0D2CD", label: "基板の外形" },
 ] as const;
 
 type LayerId = (typeof LAYERS)[number]["id"];
 
-const STORAGE_KEY = "portfolio_layers";
+const STORAGE_KEY = "portfolio_layers_v2"; // 前の "portfolio_layers" は読まない（B.Cu をオンにしたままの人も、既定の表示から始める）
 const DEFAULT_LAYERS = "fcu silks edge";
 const EVENT = "layerschange";
 const VALID = new Set<string>(LAYERS.map((l) => l.id));
