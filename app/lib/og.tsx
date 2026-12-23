@@ -90,7 +90,7 @@ export async function ogImage({ title, titleLines }: { title?: string; titleLine
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={background} width={1200} height={630} style={{ position: "absolute", top: 0, left: 0 }} alt="" />
-        {/* IC の印字 */}
+        {/* IC の印字（トップの U10 と同じ 2 行。型番と、日付コード・ロット。文字の大きさの比もそろえる） */}
         <div
           style={{
             position: "absolute",
@@ -106,8 +106,7 @@ export async function ogImage({ title, titleLines }: { title?: string; titleLine
           }}
         >
           <div style={{ fontFamily: "Chakra Petch", fontWeight: 700, fontSize: 44 }}>UMZW-29</div>
-          <div style={{ fontSize: 16, marginTop: 10, color: "#B7BBB2", letterSpacing: 2 }}>FRONT-END · UI/UX</div>
-          <div style={{ fontSize: 13, marginTop: 6, color: "#8A8F86", letterSpacing: 2 }}>AIT EEE · NAGOYA</div>
+          <div style={{ fontSize: 25, color: "#8A8F86", letterSpacing: 0.4 }}>2611 L29A7</div>
         </div>
         {/* 左の文字 */}
         <div
