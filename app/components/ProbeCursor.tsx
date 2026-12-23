@@ -7,33 +7,41 @@ import { useEffect, useRef } from "react";
 // ネットの判定は、回路の装飾に重ねた当たり判定用の要素（data-net / data-label）を e.target から辿って行う。
 // 位置は transform で動かし、描画は requestAnimationFrame にまとめて負荷を抑える。
 
-// ネットごとの表示値（Hero の回路と左のスパインの接続に合わせる）
-//   +3V3: 電源 / GND / RST・INT: R1・R2 のプルアップで High（U10 の 4 番・9 番） / LED1・LED2: 電流制限抵抗と LED の間（LED の順方向電圧）
-//   OUT1・OUT2: IC の 12 番・10 番ピンと抵抗の間（出力 High）/ NC: 未接続ピン
+// ネットごとの表示値（Hero の回路 components/HeroCircuit.tsx と、左のスパインの接続に合わせる）
+//   +3V3: 電源 / GND / RST: リセット解除後は R7（と R1）のプルアップで High / INT: R2 のプルアップで High / BTN: 押していない間は High
+//   SWDIO・SWCLK: 書き込み器をつないでいない間は、マイコンの中のプルアップで High・プルダウンで Low
+//   OUT2・LED2: D2 は点いたまま（出力 High / LED の順方向電圧） / NC: 未接続ピン
 const NET_VALUE: Record<string, string> = {
   "+3V3": "3.30 V",
   GND: "0.00 V",
   RST: "3.30 V",
   INT: "3.30 V",
-  LED1: "2.00 V",
-  LED2: "2.00 V",
-  OUT1: "3.30 V",
+  BTN: "3.30 V",
+  SWDIO: "3.30 V",
+  SWCLK: "0.00 V",
   OUT2: "3.30 V",
+  LED2: "2.00 V",
   NC: "-- V",
 };
 
-// I2C の波形（幅 120px を 1 周期として 2 周期分を描き、左へ流す）。High = y 4、Low = y 20
-//   0〜20: 待機（両方 High）→ 20: SDA が下がる（スタートコンディション、SCL は High のまま）
-//   28〜106: クロック 7 発。SDA は SCL が Low の間だけ変わる（1,0,1,1,0,0,0）
-//   106: SCL が High に戻り、110: SDA が上がる（ストップコンディション）→ 待機
-const sclPeriod = (o: number) =>
-  `M${o} 4 H${o + 28} V20 H${o + 34} V4 H${o + 40} V20 H${o + 46} V4 H${o + 52} V20 H${o + 58} V4 H${o + 64} V20 ` +
-  `H${o + 70} V4 H${o + 76} V20 H${o + 82} V4 H${o + 88} V20 H${o + 94} V4 H${o + 100} V20 H${o + 106} V4 H${o + 120}`;
-const sdaPeriod = (o: number) =>
-  `M${o} 4 H${o + 20} V20 H${o + 30} V4 H${o + 42} V20 H${o + 54} V4 H${o + 78} V20 H${o + 110} V4 H${o + 120}`;
+// 動いているネットの波形（幅 120px を 1 周期として 2 周期分を描き、左へ流す）。High = y 4、Low = y 20
+// I2C: 0x3C への書き込み（0111100 + W）。Hero の回路の線を流れる光と同じ信号
+//   0〜10: 待機（両方 High）→ 10: SDA が下がる（スタート、SCL は High のまま）→ 15: SCL が下がる
+//   20〜105: クロック 9 発（8 ビット + ACK）。SDA は SCL が Low の間だけ変わる（0,1,1,1,1,0,0,0、9 発目は相手が Low にする ACK）
+//   110: SCL が High に戻り、115: SDA が上がる（ストップ）→ 待機
+const clocks = (o: number) => Array.from({ length: 9 }, (_, i) => `H${o + 20 + i * 10} V4 H${o + 25 + i * 10} V20`).join(" ");
+const sclPeriod = (o: number) => `M${o} 4 H${o + 15} V20 ${clocks(o)} H${o + 110} V4 H${o + 120}`;
+const sdaPeriod = (o: number) => `M${o} 4 H${o + 10} V20 H${o + 27} V4 H${o + 67} V20 H${o + 115} V4 H${o + 120}`;
+// 水晶（正弦波。XOUT は XIN と逆の位相）と、D1 の点滅（High と Low が半分ずつ。LED1 は順方向電圧の 2.0V まで）
+const sine = (first: number) => `M0 12${` q7.5 ${first} 15 0 q7.5 ${-first} 15 0`.repeat(8)}`;
+const square = (high: number) => `M0 20 H30 V${high} H90 V20 H150 V${high} H210 V20 H240`;
 const WAVE: Record<string, string> = {
   SCL: `${sclPeriod(0)} ${sclPeriod(120)}`,
   SDA: `${sdaPeriod(0)} ${sdaPeriod(120)}`,
+  XIN: sine(-16),
+  XOUT: sine(16),
+  OUT1: square(4),
+  LED1: square(10),
 };
 
 export default function ProbeCursor() {
@@ -81,7 +89,7 @@ export default function ProbeCursor() {
         name.textContent = label || net || "CH1";
         const d = WAVE[net];
         if (d) {
-          // SDA / SCL: 電圧の代わりに波形
+          // 動いているネット（I2C・水晶・点滅の出力）: 電圧の代わりに波形
           wavePath.setAttribute("d", d);
           wave.hidden = false;
           value.hidden = true;
@@ -150,7 +158,7 @@ export default function ProbeCursor() {
         <span ref={xyRef}>X 0 · Y 0</span>
         <span ref={nameRef} className="probe-name">CH1</span>
         <span ref={valueRef}>-- V</span>
-        {/* I2C の波形（SDA / SCL に乗ったときだけ表示） */}
+        {/* 波形（I2C・水晶・点滅の出力に乗ったときだけ表示） */}
         <span ref={waveRef} className="probe-wave" hidden>
           <svg width="120" height="24" viewBox="0 0 120 24">
             <path ref={wavePathRef} d="" />
