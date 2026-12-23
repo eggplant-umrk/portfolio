@@ -9,7 +9,7 @@
 //   書き込み: 24 番 SWCLK・23 番 SWDIO → J2（3V3 / CLK / DIO / GND）
 //   LED: 21 番 OUT1 → R5 330 → D1 → GND、19 番 OUT2 → R6 330 → D2 → GND（(3.3V − 2.0V) / 330Ω ≒ 4mA）
 //   I2C: 11 番 SCL・12 番 SDA を R4・R3 4k7 で +3V3 にプルアップし、下端へ
-//   27 番 INT・29 番 BTN はビアで裏へ（INT のプルアップはスパインの R2）。ほかは使っていない入出力（PA・PB）
+//   27 番 INT・29 番 BTN はビアで裏へ（プルアップは INT がスパインの R2、BTN が R1）。ほかは使っていない入出力（PA・PB）
 // 配線の角は 45°、電源は 0.4mm、プルアップの電源は 0.25mm、信号は 0.15mm。ちがうネットとの間は 0.2mm 以上空ける
 // 絵は「同じ見た目のものを 1 本の path にまとめる」ことで要素の数を抑えている（座標は配線の検査に通した値）
 
@@ -224,12 +224,10 @@ export default function HeroCircuit() {
         <path fill="url(#ic-body)" d={body} />
         <path fill="url(#grain)" stroke="#3A3E3B" d={bodyFace} />
         <circle cx="856.6" cy="220.6" r="8.4" fill="#0E100F" stroke="#3E423F" />
-        <g fontFamily={MONO} textAnchor="middle" dominantBaseline="central" fontSize="11.5" letterSpacing=".3" fill="#8B918A">
-          <text x="933.6" y="272.1" fontFamily="var(--font-chakra), 'Chakra Petch', sans-serif" fontWeight="700" fontSize="30" fill="#B9BEB7">UMZW-29</text>
-          <text x="933.6" y="307.4">FRONT-END · UI/UX</text>
-          <text x="933.6" y="330.9">AIT EEE · NAGOYA</text>
+        <g fontFamily={MONO} textAnchor="middle" dominantBaseline="central" fontSize="17" letterSpacing=".3" fill="#8B918A">
+          <text x="933.6" y="283.9" fontFamily="var(--font-chakra), 'Chakra Petch', sans-serif" fontWeight="700" fontSize="30" fill="#B9BEB7">UMZW-29</text>
           {/* 日付コード（26 年 11 週）とロット番号 */}
-          <text x="933.6" y="358.4" fontSize="12.5">2611 L29A7</text>
+          <text x="933.6" y="313.3">2611 L29A7</text>
         </g>
       </g>
 
@@ -249,7 +247,7 @@ export default function HeroCircuit() {
         {padHits.map(([net, d]) => <path key={net} className="area" d={d} data-net={net} />)}
         {pinNames.map((name, i) => {
           const { x, y, width, height } = pinRect(i);
-          return <rect key={i} x={round1(x)} y={round1(y)} width={width} height={height} data-net={name === "VCC" ? "+3V3" : /^P[AB]d$/.test(name) ? "NC" : name} data-label={`U10-${i + 1} ${name}`} />;
+          return <rect key={i} x={round1(x)} y={round1(y)} width={width} height={height} data-net={name === "VCC" ? "+3V3" : /^P[AB]\d$/.test(name) ? "NC" : name} data-label={`U10-${i + 1} ${name}`} />;
         })}
       </g>
     </svg>

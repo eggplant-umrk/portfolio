@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 // 位置は transform で動かし、描画は requestAnimationFrame にまとめて負荷を抑える。
 
 // ネットごとの表示値（Hero の回路 components/HeroCircuit.tsx と、左のスパインの接続に合わせる）
-//   +3V3: 電源 / GND / RST: リセット解除後は R7（と R1）のプルアップで High / INT: R2 のプルアップで High / BTN: 押していない間は High
+//   +3V3: 電源 / GND / RST: リセット解除後は R7 のプルアップで High / INT: R2 のプルアップで High / BTN: 押していない間は R1 のプルアップで High
 //   SWDIO・SWCLK: 書き込み器をつないでいない間は、マイコンの中のプルアップで High・プルダウンで Low
 //   OUT2・LED2: D2 は点いたまま（出力 High / LED の順方向電圧） / NC: 未接続ピン
 const NET_VALUE: Record<string, string> = {

@@ -133,11 +133,11 @@ const SectionTitle = ({
 );
 
 // ＝＝＝ スパイン（+3V3）から左へ枝分かれした部品（PC のみ表示） ＝＝＝
-// 上の端子は水平の短い配線でスパインへ、下の端子は左へ伸びてビア（GND）かネット名（RST / INT）へつなぐ。
+// 上の端子は水平の短い配線でスパインへ、下の端子は左へ伸びてビア（GND）かネット名（BTN / INT）へつなぐ。
 // left / width: 部品の左端と幅（中心がスパイン中心 57.5px の 40px 左 = 17.5px になる値。50% 基準の配線位置に幅が要る）
 // pinTop / pinBottom: 端子中心の y（部品の上端基準）
 const SpineBranch = ({ cls, refName, value, print, net, left, top, width, pinTop, pinBottom, lands = false }: {
-  cls: string; refName: string; value: string; print?: string; net: "GND" | "RST" | "INT";
+  cls: string; refName: string; value: string; print?: string; net: "GND" | "BTN" | "INT";
   left: number; top: number; width: number; pinTop: number; pinBottom: number; lands?: boolean;
 }) => (
   <span className="spine-branch hidden md:block" style={{ left, top, width }} aria-hidden="true">
@@ -511,8 +511,8 @@ export default function Home() {
       {/* ＝＝＝ ニュース＆アクティビティ セクション ＝＝＝ */}
       <section id="news" className="w-full px-8 md:px-24 py-24 scroll-mt-[var(--header-h)]">
         <div className="relative max-w-7xl mx-auto pl-[52px] md:pl-[112px]">
-          {/* About と News の間の抵抗 R1（+3V3 → R1 → RST） */}
-          <SpineBranch cls="spine-part--r1" refName="R1" value="10k" print="103" net="RST" left={8.5} width={18} top={-33} pinTop={3} pinBottom={31} />
+          {/* About と News の間の抵抗 R1（+3V3 → R1 → BTN: ボタン入力のプルアップ） */}
+          <SpineBranch cls="spine-part--r1" refName="R1" value="10k" print="103" net="BTN" left={8.5} width={18} top={-33} pinTop={3} pinBottom={31} />
           <SectionTitle part="U2" index="02" title="Activity & News" tag="TEST LOG" fid />
 
           {/* 一覧と「もっと見る」（表示件数の状態だけクライアント側。components/NewsList.tsx） */}
