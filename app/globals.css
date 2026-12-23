@@ -392,165 +392,58 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   box-shadow: 0 0 8px var(--led-glow);
 }
 
-/* ＝＝＝ Hero 右列の基板（真上から撮った写真のような見た目。絵は components/HeroCircuit.tsx） ＝＝＝ */
-/* 基板の色（--board）から作る、この基板だけの色
-   --face: レジストの面（下に銅のない所） / --cu: レジストの下の銅（配線とベタ。面より少し明るい） / --cu-hi: 銅の段差の細い光
-   --via: レジストで覆ったビアのくぼみ / --side: 基板の切り口 / --ink: シルクの印刷
-   --gloss・--dusk: 面のつやの明るさと、右下の暗さ / --sh・--sh-o: 影の色と、いちばん濃い所の濃さ */
+/* ＝＝＝ Hero 右列の基板（細い線と平らな面だけの設計図。絵は components/HeroCircuit.tsx） ＝＝＝ */
+/* 色は 4 つだけ: 地 = --board / 線 = --wire（配線・外形線・シルク） / パッドの面 = --pad / 差し色 = --on（いま動いている所だけ）。ほかはチップの面
+   線の太さは 3 つだけ: 1px（外形線・ビア・LED の印）/ 1.5px（信号）/ 2.5px（電源）。画面の幅が変わっても太さは同じ */
 .hero-circuit {
-  --face: color-mix(in srgb, #6B665A 9%, var(--board));
-  --cu: color-mix(in srgb, #fff 40%, var(--board));
-  --cu-hi: #FFFFFF;
-  --via: #CFCCC0;
-  --side: #C9C3A6;
-  --ink: #2E2E2C;
-  --gloss: .3;
-  --dusk: .06;
-  --sh: #4A463C;
-  --sh-o: .55;
-  position: relative;
+  --wire: var(--silk-label);
+  --pad: color-mix(in srgb, var(--wire) 26%, var(--board));
+  --on: var(--led);
 }
-html[data-board="green"] .hero-circuit {
-  --face: color-mix(in srgb, #2FA66C 31%, var(--board));
-  --cu: color-mix(in srgb, #2FA66C 48%, var(--board));
-  --cu-hi: color-mix(in srgb, #8FE0B4 60%, var(--board));
-}
-html[data-board="blue"] .hero-circuit {
-  --face: color-mix(in srgb, #3A8BE0 27%, var(--board));
-  --cu: color-mix(in srgb, #3A8BE0 45%, var(--board));
-  --cu-hi: color-mix(in srgb, #A5CDF7 60%, var(--board));
-}
-html[data-board="green"] .hero-circuit,
-html[data-board="blue"] .hero-circuit {
-  --via: color-mix(in srgb, #000 28%, var(--face));
-  --side: #A79E78;
-  --ink: #E6E9E0;
-  --gloss: .12;
-  --dusk: .2;
-  --sh: #000;
-  --sh-o: .74;
-}
-/* 基板がページの上に置かれている影（光は左上から） */
-.hero-circuit::before {
-  content: "";
-  position: absolute;
-  inset: 1.5% 0 -1% 1%;
-  border-radius: 6%;
-  box-shadow: 3px 4px 6px rgb(0 0 0 / .3), 12px 16px 28px rgb(0 0 0 / .36);
-}
-.hero-circuit svg { position: relative; }
-/* 基板・ベタ・シルク・部品は最初から見せる（読み込みの速さ LCP は、最初から見えている文字で測られるので、ここのシルクの文字を透明から始めない）。
-   現れる動きを付けるのは、配線・U1・起動の光だけ */
-@keyframes fadein { to { opacity: var(--fo, 1); } }
-/* 絵の上に重ねただけのつやは、プローブの当たり判定をふさがない */
-.hero-circuit .gloss { pointer-events: none; }
-.hero-circuit .side { fill: var(--side); }
-.hero-circuit .face { fill: var(--face); stroke: var(--cu-hi); stroke-width: 1; stroke-opacity: .22; }
-.hero-circuit .gloss-a { stop-opacity: var(--gloss); }
-.hero-circuit .gloss-c { stop-opacity: var(--dusk); }
-.hero-circuit .sh-a { stop-color: var(--sh); stop-opacity: var(--sh-o); }
-.hero-circuit .sh-b { stop-color: var(--sh); stop-opacity: calc(var(--sh-o) * .5); }
-.hero-circuit .sh-z { stop-color: var(--sh); stop-opacity: 0; }
+.hero-circuit path,
+.hero-circuit rect,
+.hero-circuit circle { vector-effect: var(--ve, non-scaling-stroke); }
+.hero-circuit .board { fill: var(--board); stroke: var(--wire); stroke-width: 1px; }
+/* GND のベタ: 地とほんの少しだけ違う平らな面。配線とパッドのまわりは抜いて地を見せる（抜く幅は、絵と一緒に拡大縮小する） */
+.hero-circuit .pour { fill: color-mix(in srgb, var(--wire) 8%, var(--board)); }
+.hero-circuit .gap { --ve: none; fill: none; stroke: var(--board); stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; }
+.hero-circuit .gap--pad { fill: var(--board); stroke-width: 10; stroke-linejoin: miter; }
+.hero-circuit .wire { fill: none; stroke: var(--wire); stroke-width: 1.5px; stroke-linejoin: round; }
+.hero-circuit .wire--power { stroke-width: 2.5px; }
+.hero-circuit .fine { fill: none; stroke: var(--wire); stroke-width: 1px; }
+.hero-circuit .pad { fill: var(--pad); stroke: var(--wire); stroke-width: 1px; }
+.hero-circuit .hole,
+.hero-circuit .via { fill: var(--board); stroke: var(--wire); stroke-width: 1px; }
+/* 文字は最初から見せる（読み込みの速さ LCP は、最初から見えている文字で測られる） */
+.hero-circuit .ink { fill: var(--wire); }
+.hero-circuit .silk-text { letter-spacing: .4px; }
+.hero-circuit .chip-face { fill: var(--chip); stroke: var(--wire); stroke-width: 1px; }
+.hero-circuit .chip-pin { fill: none; stroke: var(--chip-pin); stroke-width: 1px; }
+.hero-circuit .chip-mark { fill: var(--chip-text); }
 
-/* レジストの下の銅。現れる順は 電源 → 信号 */
-.hero-circuit .pour { fill: var(--cu); }
-.hero-circuit .gap { stroke: var(--face); fill: var(--face); }
-.hero-circuit .gap--lit { stroke: var(--cu-hi); fill: var(--cu-hi); opacity: .22; }
-.hero-circuit .tented,
-.hero-circuit .via { fill: none; stroke-linecap: round; }
-.hero-circuit .tented { stroke: color-mix(in srgb, var(--cu-hi) 16%, var(--cu)); stroke-width: 13; }
-.hero-circuit .tented--hole { stroke: var(--via); stroke-width: 6.4; }
-.hero-circuit .spoke { fill: none; stroke: var(--cu); }
-.hero-circuit .trace {
-  fill: none;
-  stroke: var(--cu);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-  animation: fadein .4s forwards;
-  animation-delay: calc(.1s + var(--intro-offset));
-}
-.hero-circuit .t2 { animation-delay: calc(.3s + var(--intro-offset)); }
-.hero-circuit .t3 { animation-delay: calc(.5s + var(--intro-offset)); }
-.hero-circuit .t4 { animation-delay: calc(.7s + var(--intro-offset)); }
-
-/* 金めっき */
-.hero-circuit .tear {
-  opacity: 0;
-  animation: fadein .3s forwards;
-  animation-delay: calc(.8s + var(--intro-offset));
-}
-.hero-circuit .tear { fill: var(--cu); }
-.hero-circuit .via { stroke: #cfb273; stroke-width: 14.4; }
-.hero-circuit .via--hole { stroke: #1d1a12; stroke-width: 7; }
-.hero-circuit .hole-back { fill: var(--board); } /* 穴の向こうに見えるページの地 */
-/* シルクの印刷 */
-.hero-circuit .silk { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .88; }
-.hero-circuit .silk-ink { fill: var(--ink); opacity: .9; }
-.hero-circuit .silk-text { letter-spacing: .4px; } /* 高さ 0.25mm の細い字。本物の基板の部品番号と同じくらいの比 */
-
-/* U1 */
-.hero-circuit .chip {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: chipin .6s cubic-bezier(.2, .9, .3, 1.2) forwards;
-  animation-delay: calc(.6s + var(--intro-offset));
-}
-@keyframes chipin {
-  from { opacity: 0; transform: scale(.92); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-/* 起動の順: 電源 1.1s → リセット解除 1.5s → 水晶が振れる 1.8s → LED が点く 2.1s（D1 はそのあと 1 秒ごとに点滅） → I2C 2.4s
-   線はレジストの下が光って見える程度にとどめ、電源とリセットは一度光ったあと薄く残す。
-   くり返す動きは opacity と transform だけ。画面の外では data-pause-offscreen の要素ごと止まる */
-.hero-circuit .live {
-  fill: none;
-  stroke: var(--led-glow);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-}
-@keyframes net-pulse { 25% { opacity: .85; } 100% { opacity: var(--fo, .16); } }
-.hero-circuit .live--power { animation: net-pulse 1.2s ease-out forwards; animation-delay: calc(1.1s + var(--intro-offset)); }
-.hero-circuit .live--reset { animation: net-pulse 1.2s ease-out forwards; animation-delay: calc(1.5s + var(--intro-offset)); }
-.hero-circuit .live--out2 { --fo: .2; animation: net-pulse 1.2s ease-out forwards; animation-delay: calc(2.1s + var(--intro-offset)); }
-.hero-circuit .live--xin,
-.hero-circuit .live--xout { animation: osc .4s ease-in-out infinite alternate; animation-delay: calc(1.8s + var(--intro-offset)); }
-.hero-circuit .live--xout { animation-delay: calc(2.2s + var(--intro-offset)); } /* XIN と逆の位相 */
-@keyframes osc { from { opacity: .06; } to { opacity: .34; } }
-.hero-circuit .live--out1 { animation: out-blink 2s infinite; animation-delay: calc(2.1s + var(--intro-offset)); }
-@keyframes out-blink { 0%, 48% { opacity: .4; } 52%, 98% { opacity: 0; } 100% { opacity: .4; } }
-.hero-circuit .blink { animation: led-blink 2s infinite; animation-delay: calc(2.1s + var(--intro-offset)); }
-@keyframes led-blink {
-  0%, 48% { opacity: 1; }
-  52%, 98% { opacity: 0; }
-  100% { opacity: 1; }
-}
-.hero-circuit .led {
-  opacity: 0;
-  animation: fadein .3s forwards;
-  animation-delay: calc(2.1s + var(--intro-offset));
-}
-.hero-circuit .led-glow {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(.6);
-  animation: glowon .5s ease-out forwards;
-  animation-delay: calc(2.1s + var(--intro-offset));
-}
-@keyframes glowon { to { opacity: 1; transform: scale(1); } }
-/* I2C の波形: 1 周期 120 の線を、1 周期ぶん下へ動かし続ける */
+/* 起動の順: 電源 1.1s → リセット解除 1.5s → 水晶 1.8s → LED 2.1s（D1 はそのあと 1 秒ごとに点滅） → I2C 2.4s
+   光らせず、色を切り替えるだけ。配線は動いたときだけ差し色になって元の色に戻り、起動のあとに残るのは LED と I2C の点だけ。
+   動かすのは opacity と transform だけで、くり返すものは画面の外で data-pause-offscreen の要素ごと止まる */
+.hero-circuit .live { fill: none; stroke: var(--on); stroke-width: 1.5px; stroke-linejoin: round; opacity: 0; }
+@keyframes net-on { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.hero-circuit .live--power { stroke-width: 2.5px; animation: net-on .8s linear; animation-delay: calc(1.1s + var(--intro-offset)); }
+.hero-circuit .live--reset { animation: net-on .8s linear; animation-delay: calc(1.5s + var(--intro-offset)); }
+.hero-circuit .live--out { animation: net-on .8s linear; animation-delay: calc(2.1s + var(--intro-offset)); }
+/* 水晶の両端は、交互に 3 回ずつ切り替わる */
+@keyframes on-off { 0%, 48% { opacity: 1; } 52%, 98% { opacity: 0; } 100% { opacity: 1; } }
+.hero-circuit .live--xin { animation: on-off .4s 3; animation-delay: calc(1.8s + var(--intro-offset)); }
+.hero-circuit .live--xout { animation: on-off .4s 3; animation-delay: calc(2s + var(--intro-offset)); }
+.hero-circuit .led { fill: var(--on); opacity: 0; animation: switch-on .1s linear forwards; animation-delay: calc(2.1s + var(--intro-offset)); }
+@keyframes switch-on { to { opacity: 1; } }
+.hero-circuit .blink { animation: on-off 2s infinite; animation-delay: calc(2.1s + var(--intro-offset)); }
+/* I2C: 点の並びを 1 周期（120）ぶん下へ動かし続ける */
 .hero-circuit .i2c {
-  --fo: .34;
   fill: none;
-  stroke: var(--led-glow);
-  stroke-width: 2.4;
+  stroke: var(--on);
+  stroke-width: 5px;
+  stroke-linecap: round;
   opacity: 0;
-  animation: fadein .3s forwards, i2c 4s linear infinite;
+  animation: switch-on .1s linear forwards, i2c 6s linear infinite;
   animation-delay: calc(2.4s + var(--intro-offset));
 }
 @keyframes i2c { to { transform: translateY(120px); } }
@@ -720,10 +613,9 @@ html[data-layers~="bcu"] .layer-bcu { visibility: visible; }
 .hero-circuit .bcu {
   fill: none;
   stroke: var(--bcu);
-  stroke-width: 12.8; /* +3V3 の幹線 0.4mm */
-  stroke-linecap: round;
+  stroke-width: 2.5px;
   stroke-linejoin: round;
-  opacity: .32; /* 基板の向こうに透けて見える濃さ。部品・パッド・シルクはこの上に描く */
+  opacity: .6; /* 基板の向こうに透けて見える濃さ。部品・パッド・シルクはこの上に描く */
 }
 /* ＝＝＝ 404（OPEN CIRCUIT）: 断線した配線と、隙間で時々光る火花 ＝＝＝ */
 .open-circuit { display: block; max-width: 100%; height: auto; }
@@ -1199,14 +1091,10 @@ html[data-intro="play"] .opening {
   .fade-in,
   .header-in,
   .watermark-in { animation: none; opacity: 1; transform: none; scale: none; }
-  .hero-circuit .trace,
-  .hero-circuit .tear { animation: none; opacity: 1; }
-  .hero-circuit .chip { animation: none; opacity: 1; transform: none; }
-  .hero-circuit .live { animation: none; opacity: 0; }       /* 起動の光・水晶・出力の点滅 */
-  .hero-circuit .i2c { animation: none; opacity: .34; }       /* I2C の波形は止めて見せる */
-  .hero-circuit .blink { animation: none; opacity: 1; }      /* D1 は点いたままにする */
-  .hero-circuit .led { animation: none; opacity: 1; }
-  .hero-circuit .led-glow { animation: none; opacity: 1; transform: none; }
+  .hero-circuit .live,
+  .hero-circuit .i2c { animation: none; opacity: 0; }        /* 起動の色の切り替えと、I2C の流れる点は出さない */
+  .hero-circuit .led,
+  .hero-circuit .blink { animation: none; opacity: 1; }      /* LED は点いたままにする */
   .pcb-spine::before,
   .pcb-spine::after,
   .marquee-track,
